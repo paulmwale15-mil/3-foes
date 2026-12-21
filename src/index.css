@@ -1,0 +1,7042 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  font-family: 'Inter', sans-serif;
+  color: #f8fafc;
+  background: #0b1220;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #0b1220;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* =========================================
+   MAIN GAME SHELL
+========================================= */
+
+.game-shell {
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px clamp(14px, 3vw, 44px);
+  background:
+    radial-gradient(
+      ellipse at 50% -10%,
+      rgba(40, 64, 91, 0.5),
+      transparent 48%
+    ),
+    #0b1220;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.game-header {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto 25px;
+  padding-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #263449;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #f5b942;
+  background: linear-gradient(145deg, #3c2d16, #241d14);
+  border: 1px solid #70501e;
+}
+
+.brand-copy h1 {
+  margin: 0;
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.brand-copy h1 span {
+  color: #f5b942;
+}
+
+.brand-copy p {
+  margin: 5px 0 0;
+  color: #8393a8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.match-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid rgba(66, 211, 146, 0.22);
+  border-radius: 30px;
+  color: #7dd9a8;
+  background: rgba(34, 116, 79, 0.15);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #42d392;
+  box-shadow: 0 0 10px rgba(66, 211, 146, 0.7);
+}
+
+.sound-toggle,
+.reset-button {
+  min-height: 38px;
+  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #35465e;
+  border-radius: 10px;
+  color: #dbe5f2;
+  background: #172438;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  transition: 0.2s ease;
+}
+
+.sound-toggle:hover,
+.reset-button:hover {
+  border-color: #f5b942;
+  color: #f5b942;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   THREE-COLUMN DESKTOP DASHBOARD
+========================================= */
+
+.game-dashboard {
+  width: 100%;
+  max-width: 1450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns:
+    minmax(210px, 0.85fr)
+    minmax(360px, 1.5fr)
+    minmax(250px, 0.95fr);
+  align-items: stretch;
+  gap: 18px;
+}
+
+.dashboard-side,
+.dashboard-centre {
+  min-width: 0;
+}
+
+.dashboard-left,
+.dashboard-right,
+.dashboard-centre {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #2c3d54;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #17263a, #101b2c);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+
+/* DESKTOP PANEL VISIBILITY */
+
+.mobile-select-view {
+  display: none;
+}
+
+.mobile-arena-view {
+  display: block;
+  width: 100%;
+}
+
+.dashboard-right {
+  display: flex;
+}
+
+.desktop-history {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.mobile-history {
+  display: none;
+}
+
+/* =========================================
+   SCOREBOARD
+========================================= */
+
+.scoreboard {
+  width: 100%;
+  padding: 18px;
+}
+
+.scoreboard-heading {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.scoreboard-heading .eyebrow {
+  margin: 0;
+  color: #f5b942;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.round-indicator {
+  flex-shrink: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  color: #c3cfdd;
+  background: #223248;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.scoreboard-players {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+  align-items: center;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.score-player {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.score-avatar {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.player-avatar {
+  color: #f5b942;
+  background: rgba(245, 185, 66, 0.12);
+  border: 1px solid rgba(245, 185, 66, 0.3);
+}
+
+.computer-avatar {
+  color: #62b5ff;
+  background: rgba(54, 169, 255, 0.12);
+  border: 1px solid rgba(54, 169, 255, 0.3);
+}
+
+.score-name {
+  margin-top: 9px;
+  color: #9aa9bc;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.score-number {
+  margin-top: 5px;
+  color: #f8fafc;
+  font-size: 35px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.score-divider {
+  padding-top: 24px;
+  color: #f5b942;
+  font-size: 19px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.score-target {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #2b3b50;
+  color: #8393a8;
+  font-size: 8px;
+  font-weight: 900;
+  text-align: center;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   DIFFICULTY SELECTOR
+========================================= */
+
+.difficulty-selector {
+  width: 100%;
+  padding: 17px;
+}
+
+.difficulty-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #f5b942;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 13px;
+}
+
+.difficulty-option {
+  min-width: 0;
+  padding: 9px 4px;
+  border: 1px solid #35465e;
+  border-radius: 8px;
+  color: #aebdd0;
+  background: #1a2a40;
+  font-size: 9px;
+  font-weight: 800;
+  transition: 0.2s ease;
+}
+
+.difficulty-option:hover:not(:disabled) {
+  border-color: #f5b942;
+  color: #f5b942;
+}
+
+.difficulty-option.active {
+  border-color: #f5b942;
+  color: #171d28;
+  background: #f5b942;
+}
+
+.difficulty-option:disabled {
+  opacity: 0.6;
+}
+
+.difficulty-description {
+  min-height: 30px;
+  margin: 11px 0 0;
+  color: #8393a8;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   RECENT BATTLES
+========================================= */
+
+.history-card {
+  width: 100%;
+  height: 100%;
+  padding: 17px;
+  display: flex;
+  flex-direction: column;
+}
+
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.history-heading .eyebrow {
+  margin: 0;
+  color: #f5b942;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+}
+
+.history-count {
+  color: #9aa9bc;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.history-empty {
+  padding: 20px 5px 5px;
+  color: #718198;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.history-list {
+  margin-top: 12px;
+}
+
+.desktop-history .history-list {
+  flex: 1;
+  min-height: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: #17263a;
+  border-radius: 5px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: #52647c;
+  border-radius: 5px;
+}
+
+.history-item {
+  display: grid;
+  grid-template-columns: 25px 24px 20px 24px minmax(35px, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(65, 83, 108, 0.45);
+}
+
+.history-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.history-round {
+  color: #718198;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.history-element {
+  font-size: 15px;
+}
+
+.history-versus {
+  color: #718198;
+  font-size: 8px;
+  font-weight: 800;
+}
+
+.history-result {
+  width: 100%;
+  text-align: right;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.history-result.player {
+  color: #42d392;
+}
+
+.history-result.opponent {
+  color: #f07171;
+}
+
+.history-result.draw {
+  color: #f5b942;
+}
+
+/* =========================================
+   ELEMENT SELECTION
+========================================= */
+
+.battle-area {
+  width: 100%;
+  padding: 22px;
+}
+
+.battle-area-heading {
+  text-align: center;
+}
+
+.battle-area-heading .eyebrow {
+  color: #f5b942;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.battle-area-heading h2 {
+  margin: 10px 0 5px;
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.battle-area-heading p {
+  margin: 0;
+  color: #8d9db2;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.element-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 22px 0 18px;
+}
+
+.element-option {
+  position: relative;
+  min-width: 0;
+  min-height: 135px;
+  padding: 16px 7px 13px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid #35465e;
+  border-radius: 13px;
+  color: #e5edf7;
+  background: linear-gradient(145deg, #1d2d43, #142136);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.element-option:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--element-color);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.element-option.selected {
+  border: 2px solid var(--element-color);
+  background: #1b2b40;
+  box-shadow: 0 0 20px rgba(245, 185, 66, 0.12);
+}
+
+.element-option:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.element-visual {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--element-color);
+  background: #26364b;
+}
+
+.element-name {
+  margin-top: 10px;
+  color: #f8fafc;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.element-description {
+  margin-top: 5px;
+  color: #8d9db2;
+  font-size: 8px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.element-selected-label {
+  margin-top: 9px;
+  color: var(--element-color);
+  font-size: 7px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* BATTLE BUTTON */
+
+.battle-button {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #f8c45a, #d99422);
+  color: #151c27;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  transition: 0.2s ease;
+  box-shadow: 0 7px 20px rgba(217, 148, 34, 0.15);
+}
+
+.battle-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(217, 148, 34, 0.3);
+}
+
+.battle-button:disabled {
+  opacity: 0.4;
+}
+
+.battle-hint {
+  margin: 11px 0 0;
+  color: #718198;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* =========================================
+   BATTLE ARENA
+========================================= */
+
+.arena-stage {
+  position: relative;
+  width: 100%;
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: hidden;
+  padding: 24px 18px;
+  background:
+    radial-gradient(
+      ellipse at 50% 55%,
+      rgba(39, 70, 102, 0.4),
+      transparent 58%
+    ),
+    linear-gradient(145deg, #17263a, #0f1a2a);
+}
+
+.arena-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.25;
+  background-image:
+    linear-gradient(rgba(110, 140, 170, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(110, 140, 170, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.arena-heading {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.arena-heading .eyebrow {
+  color: #f5b942;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+}
+
+.arena-heading h2 {
+  margin: 9px 0 0;
+  color: #f8fafc;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+/* FIGHTERS */
+
+.arena-fighters {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin: auto 0;
+  padding: 35px 0;
+}
+
+.arena-fighter {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.fighter-energy {
+  width: clamp(80px, 9vw, 116px);
+  height: clamp(80px, 9vw, 116px);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--fighter-color);
+  background: #17263a;
+  box-shadow: 0 0 22px rgba(245, 185, 66, 0.12);
+  transition: 0.3s ease;
+}
+
+.fighter-symbol {
+  color: var(--fighter-color);
+  font-size: clamp(35px, 4vw, 49px);
+  filter: drop-shadow(0 0 12px rgba(245, 185, 66, 0.25));
+}
+
+.fighter-label {
+  margin-top: 15px;
+  color: #cbd5e1;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.fighter-element {
+  margin-top: 6px;
+  color: var(--fighter-color);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+/* CENTRE ENERGY RING */
+
+.arena-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+}
+
+.arena-energy-ring {
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid rgba(245, 185, 66, 0.55);
+  background: rgba(245, 185, 66, 0.08);
+  box-shadow: 0 0 25px rgba(245, 185, 66, 0.16);
+}
+
+.arena-energy-core {
+  color: #f5b942;
+  font-size: 23px;
+  font-weight: 900;
+  text-shadow: 0 0 15px rgba(245, 185, 66, 0.5);
+}
+
+.arena-clash-label {
+  color: #8b9bb0;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+/* COUNTDOWN */
+
+.arena-stage.arena-active .fighter-energy {
+  animation: fighterFloat 1.2s ease-in-out infinite;
+}
+
+.arena-stage.arena-active .arena-energy-ring {
+  animation: energyPulse 0.8s ease-in-out infinite;
+}
+
+.countdown-message {
+  position: relative;
+  z-index: 2;
+  margin: -10px 0 8px;
+  color: #f5b942;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  text-align: center;
+  animation: countdownPulse 0.8s ease-in-out infinite;
+}
+
+/* =========================================
+   RESULT PANEL
+========================================= */
+
+.result-panel {
+  position: relative;
+  z-index: 2;
+  margin-top: 0;
+  padding: 18px 14px;
+  border-radius: 13px;
+  background: rgba(11, 18, 32, 0.82);
+  text-align: center;
+}
+
+.result-heading {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.result-commentary {
+  margin: 8px 0 0;
+  color: #bdc9d8;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.result-panel.win {
+  border: 1px solid rgba(66, 211, 146, 0.6);
+  box-shadow: 0 0 22px rgba(66, 211, 146, 0.1);
+}
+
+.result-panel.win .result-heading {
+  color: #42d392;
+}
+
+.result-panel.lose {
+  border: 1px solid rgba(240, 113, 113, 0.6);
+  box-shadow: 0 0 22px rgba(240, 113, 113, 0.1);
+}
+
+.result-panel.lose .result-heading {
+  color: #f07171;
+}
+
+.result-panel.draw {
+  border: 1px solid rgba(245, 185, 66, 0.6);
+  box-shadow: 0 0 22px rgba(245, 185, 66, 0.1);
+}
+
+.result-panel.draw .result-heading {
+  color: #f5b942;
+}
+
+/* NEXT ROUND BUTTON */
+
+.mobile-next-button {
+  display: none;
+  margin: 16px auto 0;
+  padding: 11px 18px;
+  border: 1px solid #d99b32;
+  border-radius: 9px;
+  color: #151c27;
+  background: #f5b942;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* =========================================
+   GAME OVER
+========================================= */
+
+.game-over {
+  position: relative;
+  z-index: 2;
+  margin-top: 15px;
+  padding: 22px 15px;
+  border: 1px solid rgba(245, 185, 66, 0.45);
+  border-radius: 14px;
+  background: rgba(11, 18, 32, 0.92);
+  text-align: center;
+}
+
+.game-over > svg {
+  color: #f5b942;
+}
+
+.game-over h2 {
+  margin: 10px 0 5px;
+  color: #f5b942;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.game-over p {
+  color: #aebdd0;
+  font-size: 10px;
+}
+
+.game-over button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 11px 17px;
+  border: 0;
+  border-radius: 9px;
+  color: #151c27;
+  background: #f5b942;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.game-over.player {
+  border-color: rgba(66, 211, 146, 0.5);
+}
+
+.game-over.player h2,
+.game-over.player > svg {
+  color: #42d392;
+}
+
+.game-over.opponent {
+  border-color: rgba(240, 113, 113, 0.5);
+}
+
+.game-over.opponent h2,
+.game-over.opponent > svg {
+  color: #f07171;
+}
+/* =========================================
+   IMPACT EFFECTS
+========================================= */
+
+.arena-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.arena-stage.matchup-fire-rock.result-player::after,
+.arena-stage.matchup-fire-rock.result-opponent::after {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(255, 113, 56, 0.48),
+      transparent 60%
+    );
+}
+
+.arena-stage.matchup-fire-water.result-player::after,
+.arena-stage.matchup-fire-water.result-opponent::after {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(54, 169, 255, 0.48),
+      transparent 60%
+    );
+}
+
+.arena-stage.matchup-rock-water.result-player::after,
+.arena-stage.matchup-rock-water.result-opponent::after {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(167, 139, 250, 0.45),
+      transparent 60%
+    );
+}
+
+.arena-stage.result-draw::after {
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      rgba(245, 185, 66, 0.35),
+      transparent 60%
+    );
+}
+
+.arena-stage.result-player::after,
+.arena-stage.result-opponent::after,
+.arena-stage.result-draw::after {
+  animation: elementalImpact 0.8s ease-out forwards;
+}
+
+.arena-stage.result-player .arena-energy-ring,
+.arena-stage.result-opponent .arena-energy-ring {
+  animation: clashRing 0.7s ease-out;
+}
+
+.arena-stage.result-draw .arena-energy-ring {
+  animation: drawRing 0.8s ease-in-out;
+}
+
+.arena-stage.result-player .fighter-energy,
+.arena-stage.result-opponent .fighter-energy,
+.arena-stage.result-draw .fighter-energy {
+  animation: fighterImpact 0.65s ease-out;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes countdownPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+}
+
+@keyframes energyPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(245, 185, 66, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(245, 185, 66, 0.7);
+  }
+}
+
+@keyframes fighterFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes elementalImpact {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes clashRing {
+  0% {
+    transform: scale(0.7);
+    box-shadow: 0 0 0 rgba(245, 185, 66, 0);
+  }
+
+  45% {
+    transform: scale(1.2);
+    box-shadow: 0 0 35px rgba(245, 185, 66, 0.65);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes drawRing {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 35px rgba(245, 185, 66, 0.6);
+  }
+}
+
+@keyframes fighterImpact {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.16);
+  }
+
+  65% {
+    transform: scale(0.94);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.game-footer {
+  max-width: 1450px;
+  margin: 25px auto 0;
+  padding: 16px 10px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  border-top: 1px solid rgba(65, 83, 108, 0.4);
+  color: #718198;
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   TABLET LAYOUT
+========================================= */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .game-shell {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .game-dashboard {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .dashboard-left {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .dashboard-centre {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .dashboard-right {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .dashboard-right .battle-area {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .arena-stage {
+    min-height: 440px;
+  }
+
+  .arena-fighters {
+    grid-template-columns: minmax(0, 1fr) 85px minmax(0, 1fr);
+    gap: 5px;
+  }
+
+  .arena-energy-ring {
+    width: 65px;
+    height: 65px;
+  }
+
+  .element-option {
+    min-height: 125px;
+  }
+
+  .desktop-history {
+    display: none;
+  }
+
+  .mobile-history {
+    display: block;
+    margin-top: 15px;
+  }
+}
+
+/* =========================================
+   MOBILE LAYOUT
+========================================= */
+
+@media (max-width: 700px) {
+  body {
+    font-size: 14px;
+  }
+
+  .game-shell {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 14px 13px 25px;
+  }
+
+  .game-header {
+    gap: 8px;
+    margin-bottom: 13px;
+    padding-bottom: 13px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-mark {
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+  }
+
+  .brand-copy {
+    min-width: 0;
+  }
+
+  .brand-copy h1 {
+    font-size: 16px;
+  }
+
+  .brand-copy p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .header-actions {
+    gap: 7px;
+  }
+
+  .match-status {
+    padding: 6px 8px;
+    font-size: 8px;
+  }
+
+  .sound-toggle,
+  .reset-button {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+
+  .reset-button span {
+    display: none;
+  }
+
+  .game-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dashboard-left,
+  .dashboard-centre,
+  .dashboard-right {
+    display: contents;
+  }
+
+  .dashboard-right {
+    display: none;
+  }
+
+  .scoreboard {
+    order: 1;
+    width: 100%;
+    padding: 10px 13px;
+  }
+
+  .scoreboard-heading {
+    margin-bottom: 0;
+  }
+
+  .scoreboard-heading .eyebrow {
+    font-size: 9px;
+  }
+
+  .round-indicator {
+    padding: 5px 7px;
+    font-size: 8px;
+  }
+
+  .scoreboard-players {
+    grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr);
+    gap: 4px;
+    margin-top: 8px;
+  }
+
+  .score-player {
+    display: grid;
+    grid-template-columns: 29px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 7px;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .score-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 27px;
+    height: 27px;
+    border-radius: 8px;
+    font-size: 8px;
+  }
+
+  .score-name {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .score-number {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 1px 0 0;
+    font-size: 22px;
+  }
+
+  .score-divider {
+    padding: 0;
+    font-size: 16px;
+  }
+
+  .score-target {
+    margin-top: 7px;
+    padding-top: 6px;
+    font-size: 7px;
+  }
+
+  .difficulty-selector {
+    order: 2;
+    width: 100%;
+    padding: 11px 13px;
+  }
+
+  .difficulty-title {
+    font-size: 9px;
+  }
+
+  .difficulty-options {
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .difficulty-option {
+    min-height: 32px;
+    padding: 7px 8px;
+    font-size: 9px;
+  }
+
+  .difficulty-description {
+    min-height: 0;
+    margin-top: 7px;
+    font-size: 9px;
+  }
+
+  .mobile-select-view {
+    order: 3;
+    display: block;
+    width: 100%;
+  }
+
+  .mobile-arena-view {
+    order: 3;
+    display: none;
+    width: 100%;
+  }
+
+  .game-dashboard.arena-active .mobile-select-view {
+    display: none;
+  }
+
+  .game-dashboard.arena-active .mobile-arena-view {
+    display: block;
+  }
+
+  .battle-area {
+    padding: 18px 13px;
+  }
+
+  .battle-area-heading h2 {
+    font-size: 18px;
+  }
+
+  .battle-area-heading p {
+    font-size: 9px;
+  }
+
+  .element-grid {
+    gap: 7px;
+    margin: 17px 0;
+  }
+
+  .element-option {
+    min-height: 120px;
+    padding: 13px 5px 10px;
+    border-radius: 11px;
+  }
+
+  .element-visual {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .element-name {
+    font-size: 10px;
+  }
+
+  .element-description {
+    font-size: 7px;
+  }
+
+  .element-selected-label {
+    font-size: 7px;
+  }
+
+  .battle-button {
+    min-height: 45px;
+    font-size: 11px;
+  }
+
+  .arena-stage {
+    min-height: 390px;
+    padding: 18px 12px;
+  }
+
+  .arena-heading h2 {
+    font-size: 17px;
+  }
+
+  .arena-fighters {
+    grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+    gap: 3px;
+    padding: 24px 0;
+  }
+
+  .fighter-energy {
+    width: 72px;
+    height: 72px;
+  }
+
+  .fighter-symbol {
+    font-size: 32px;
+  }
+
+  .fighter-label {
+    margin-top: 10px;
+    font-size: 8px;
+  }
+
+  .fighter-element {
+    font-size: 9px;
+  }
+
+  .arena-energy-ring {
+    width: 55px;
+    height: 55px;
+  }
+
+  .arena-energy-core {
+    font-size: 18px;
+  }
+
+  .arena-clash-label {
+    font-size: 7px;
+  }
+
+  .countdown-message {
+    font-size: 15px;
+  }
+
+  .result-panel {
+    padding: 15px 10px;
+  }
+
+  .result-heading {
+    font-size: 19px;
+  }
+
+  .result-commentary {
+    font-size: 10px;
+  }
+
+  .mobile-next-button {
+    display: block;
+    width: 100%;
+  }
+
+  .game-over {
+    padding: 18px 12px;
+  }
+
+  .desktop-history {
+    display: none;
+  }
+
+  .mobile-history {
+    display: block;
+    margin-top: 13px;
+  }
+
+  .mobile-history-toggle {
+    width: 100%;
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid #35465e;
+    border-radius: 11px;
+    color: #e5edf7;
+    background: #17263a;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .mobile-history-toggle span:last-child {
+    color: #f5b942;
+    font-size: 17px;
+  }
+
+  .mobile-history .history-card {
+    height: auto;
+    margin-top: 9px;
+    padding: 14px;
+  }
+
+  .mobile-history .history-list {
+    max-height: 240px;
+    overflow-y: auto;
+  }
+
+  .history-item {
+    grid-template-columns: 28px 28px 20px 28px minmax(45px, 1fr);
+  }
+
+  .game-footer {
+    margin-top: 18px;
+    padding: 13px 5px;
+    gap: 10px;
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .game-shell {
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .brand-copy h1 {
+    font-size: 14px;
+  }
+
+  .match-status {
+    display: none;
+  }
+
+  .element-grid {
+    gap: 5px;
+  }
+
+  .element-option {
+    min-height: 112px;
+    padding-right: 3px;
+    padding-left: 3px;
+  }
+
+  .element-visual {
+    width: 37px;
+    height: 37px;
+  }
+
+  .arena-fighters {
+    grid-template-columns: minmax(0, 1fr) 52px minmax(0, 1fr);
+  }
+
+  .fighter-energy {
+    width: 67px;
+    height: 67px;
+  }
+
+  .arena-energy-ring {
+    width: 47px;
+    height: 47px;
+  }
+
+  .score-name {
+    font-size: 7px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =========================================
+   ELEMENTAL DESTRUCTION EFFECTS
+========================================= */
+
+/* Keep the effects positioned around each fighter */
+.arena-fighter .fighter-energy {
+  position: relative;
+  overflow: visible;
+}
+
+/* =========================================
+   FIRE EXTINGUISHED
+========================================= */
+
+.arena-stage.matchup-fire-water.result-player .computer-fighter .fighter-symbol,
+.arena-stage.matchup-fire-water.result-opponent .player-fighter .fighter-symbol {
+  animation: fireExtinguished 1.25s ease-out forwards;
+}
+
+.arena-stage.matchup-fire-water.result-player .computer-fighter .fighter-energy::after,
+.arena-stage.matchup-fire-water.result-opponent .player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 25%, rgba(220, 235, 245, 0.8), transparent 35%),
+    radial-gradient(ellipse at 65% 45%, rgba(180, 205, 220, 0.55), transparent 40%);
+  opacity: 0;
+  animation: steamRise 1.3s ease-out forwards;
+}
+
+@keyframes fireExtinguished {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+
+  20% {
+    transform: scale(1.15) rotate(-8deg);
+    filter: brightness(2);
+  }
+
+  45% {
+    transform: scale(0.8) rotate(8deg);
+    opacity: 0.8;
+  }
+
+  70% {
+    transform: scale(0.5);
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+
+  100% {
+    transform: scale(0.2);
+    opacity: 0.12;
+    filter: grayscale(1);
+  }
+}
+
+@keyframes steamRise {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.5);
+  }
+
+  35% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-35px) scale(1.5);
+  }
+}
+
+/* =========================================
+   ROCK CRACKS AND BREAKS
+========================================= */
+
+.arena-stage.matchup-fire-rock.result-player .computer-fighter .fighter-symbol,
+.arena-stage.matchup-fire-rock.result-opponent .player-fighter .fighter-symbol {
+  animation: rockCrack 1.1s ease-out forwards;
+}
+
+.arena-stage.matchup-fire-rock.result-player .computer-fighter .fighter-energy::after,
+.arena-stage.matchup-fire-rock.result-opponent .player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(125deg, transparent 44%, #d9c6a5 45%, #d9c6a5 47%, transparent 48%),
+    linear-gradient(65deg, transparent 56%, #d9c6a5 57%, #d9c6a5 59%, transparent 60%),
+    linear-gradient(175deg, transparent 48%, #d9c6a5 49%, #d9c6a5 51%, transparent 52%),
+    linear-gradient(35deg, transparent 65%, #d9c6a5 66%, #d9c6a5 68%, transparent 69%);
+  animation: rockCracks 1.1s ease-out forwards;
+}
+
+@keyframes rockCrack {
+  0% {
+    transform: scale(1);
+  }
+
+  20% {
+    transform: scale(1.12) rotate(-8deg);
+  }
+
+  40% {
+    transform: scale(0.92) rotate(8deg);
+  }
+
+  65% {
+    transform: scale(1.08) rotate(-5deg);
+    filter: brightness(1.6);
+  }
+
+  100% {
+    transform: scale(0.65) rotate(14deg);
+    opacity: 0.3;
+  }
+}
+
+@keyframes rockCracks {
+  0%, 20% {
+    opacity: 0;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.9;
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   WATER BLOCKED BY ROCK
+========================================= */
+
+.arena-stage.matchup-rock-water.result-player .computer-fighter .fighter-symbol,
+.arena-stage.matchup-rock-water.result-opponent .player-fighter .fighter-symbol {
+  animation: waterBlocked 1.15s ease-out forwards;
+}
+
+.arena-stage.matchup-rock-water.result-player .computer-fighter .fighter-energy::after,
+.arena-stage.matchup-rock-water.result-opponent .player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 3px solid rgba(54, 169, 255, 0.85);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: waterSplashBurst 1s ease-out forwards;
+}
+
+@keyframes waterBlocked {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  25% {
+    transform: scale(1.25) translateY(-5px);
+  }
+
+  50% {
+    transform: scale(0.85) translateY(5px);
+  }
+
+  100% {
+    transform: scale(0.55) translateY(12px);
+    opacity: 0.25;
+  }
+}
+
+@keyframes waterSplashBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* =========================================
+   DRAW IMPACT
+========================================= */
+
+.arena-stage.result-draw .fighter-symbol {
+  animation: drawImpact 0.75s ease-in-out;
+}
+
+@keyframes drawImpact {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.3) rotate(8deg);
+  }
+
+  65% {
+    transform: scale(0.9) rotate(-8deg);
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-stage .fighter-symbol,
+  .arena-stage .fighter-energy::after {
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   ELEMENTAL CLASH - ADVANCED EFFECTS
+========================================= */
+
+/* Keep visual effects contained around each fighter */
+.fighter-energy {
+  position: relative;
+  isolation: isolate;
+}
+
+.fighter-symbol {
+  position: relative;
+  z-index: 3;
+}
+
+/* =========================================
+   FIRE VS FIRE - INTENSIFY
+========================================= */
+
+.arena-stage.matchup-fire-fire.result-draw
+.fighter-energy {
+  animation: fireIntensify 1.5s ease-in-out infinite;
+  border-color: #ff7138;
+  box-shadow:
+    0 0 18px rgba(255, 113, 56, 0.7),
+    0 0 42px rgba(255, 75, 20, 0.4);
+}
+
+.arena-stage.matchup-fire-fire.result-draw
+.fighter-symbol {
+  animation: fireGrow 1.1s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 9px #ff7138)
+    drop-shadow(0 0 22px #ff4500);
+}
+
+.arena-stage.matchup-fire-fire.result-draw .arena-energy-ring {
+  animation: fireCollision 0.8s ease-in-out infinite;
+  border-color: #ff7138;
+  box-shadow: 0 0 35px rgba(255, 90, 20, 0.65);
+}
+
+@keyframes fireIntensify {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 113, 56, 0.35);
+  }
+
+  50% {
+    box-shadow:
+      0 0 35px rgba(255, 113, 56, 0.9),
+      0 0 65px rgba(255, 75, 20, 0.65);
+  }
+}
+
+@keyframes fireGrow {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+}
+
+@keyframes fireCollision {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* =========================================
+   WATER DEFEATS FIRE - EXTINGUISHING
+========================================= */
+
+/* Fire is on the computer side when player wins */
+.arena-stage.matchup-fire-water.result-player
+.computer-fighter .fighter-symbol,
+
+/* Fire is on the player side when computer wins */
+.arena-stage.matchup-fire-water.result-opponent
+.player-fighter .fighter-symbol {
+  animation: fireExtinguished 1.5s ease-out forwards;
+}
+
+.arena-stage.matchup-fire-water.result-player
+.computer-fighter .fighter-energy::after,
+
+.arena-stage.matchup-fire-water.result-opponent
+.player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: -25px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 50% 65%,
+      rgba(235, 245, 255, 0.8),
+      rgba(170, 205, 220, 0.45) 35%,
+      transparent 72%);
+  animation: steamBurst 1.8s ease-out forwards;
+}
+
+.arena-stage.matchup-fire-water.result-player
+.computer-fighter .fighter-energy,
+
+.arena-stage.matchup-fire-water.result-opponent
+.player-fighter .fighter-energy {
+  animation: fireEnergyFade 1.5s ease-out forwards;
+}
+
+@keyframes fireExtinguished {
+  0% {
+    transform: scale(1.25) rotate(0deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 20px #ff7138);
+  }
+
+  20% {
+    transform: scale(1.4) rotate(-12deg);
+    opacity: 1;
+  }
+
+  45% {
+    transform: scale(0.95) rotate(10deg);
+    opacity: 0.9;
+  }
+
+  70% {
+    transform: scale(0.65) translateY(-9px);
+    opacity: 0.45;
+    filter: grayscale(0.5);
+  }
+
+  100% {
+    transform: scale(0.35) translateY(-18px);
+    opacity: 0.12;
+    filter: grayscale(1);
+  }
+}
+
+@keyframes steamBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) translateY(10px);
+  }
+
+  35% {
+    opacity: 0.95;
+    transform: scale(1.15) translateY(-5px);
+  }
+
+  70% {
+    opacity: 0.65;
+    transform: scale(1.45) translateY(-18px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8) translateY(-35px);
+  }
+}
+
+@keyframes fireEnergyFade {
+  0%, 35% {
+    border-color: #ff7138;
+    box-shadow: 0 0 35px rgba(255, 113, 56, 0.8);
+  }
+
+  100% {
+    border-color: rgba(130, 150, 170, 0.2);
+    box-shadow: none;
+  }
+}
+
+/* =========================================
+   FIRE DEFEATS ROCK - MELTING IMPACT
+========================================= */
+
+.arena-stage.matchup-fire-rock.result-player
+.computer-fighter .fighter-symbol,
+
+.arena-stage.matchup-fire-rock.result-opponent
+.player-fighter .fighter-symbol {
+  animation: rockMelt 1.3s ease-out forwards;
+}
+
+.arena-stage.matchup-fire-rock.result-player
+.computer-fighter .fighter-energy::after,
+
+.arena-stage.matchup-fire-rock.result-opponent
+.player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    linear-gradient(135deg,
+      transparent 30%,
+      rgba(255, 90, 25, 0.95) 48%,
+      transparent 68%);
+  animation: moltenCracks 1.3s ease-out forwards;
+}
+
+@keyframes rockMelt {
+  0% {
+    transform: scale(1);
+    filter: none;
+  }
+
+  30% {
+    transform: scale(1.12);
+    filter: sepia(0.7) drop-shadow(0 0 12px #ff7138);
+  }
+
+  65% {
+    transform: scale(0.9) rotate(12deg);
+    filter: sepia(1) drop-shadow(0 0 18px #ff4500);
+  }
+
+  100% {
+    transform: scale(0.65) translateY(10px);
+    opacity: 0.35;
+    filter: sepia(1);
+  }
+}
+
+@keyframes moltenCracks {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* =========================================
+   ROCK VS ROCK - HEAVY COLLISION
+========================================= */
+
+.arena-stage.matchup-rock-rock.result-draw
+.fighter-energy {
+  animation: rockHeavyImpact 0.9s ease-out;
+}
+
+.arena-stage.matchup-rock-rock.result-draw
+.fighter-symbol {
+  animation: rockCollision 0.9s ease-out;
+}
+
+@keyframes rockHeavyImpact {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.2);
+  }
+
+  35% {
+    box-shadow: 0 0 40px rgba(167, 139, 250, 0.85);
+  }
+}
+
+@keyframes rockCollision {
+  0%, 100% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(9px) scale(1.15);
+  }
+
+  50% {
+    transform: translateX(-7px) scale(0.95);
+  }
+
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* =========================================
+   WATER VS WATER - WAVE COLLISION
+========================================= */
+
+.arena-stage.matchup-water-water.result-draw
+.fighter-energy {
+  animation: waterSurge 1.2s ease-in-out;
+}
+
+.arena-stage.matchup-water-water.result-draw
+.fighter-symbol {
+  animation: waterWave 1.2s ease-in-out;
+}
+
+@keyframes waterSurge {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(54, 169, 255, 0.25);
+  }
+
+  50% {
+    box-shadow:
+      0 0 35px rgba(54, 169, 255, 0.85),
+      0 0 55px rgba(54, 169, 255, 0.4);
+  }
+}
+
+@keyframes waterWave {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  30% {
+    transform: translateY(-9px) scale(1.15);
+  }
+
+  65% {
+    transform: translateY(5px) scale(0.95);
+  }
+}
+
+/* =========================================
+   ROCK DEFEATS WATER - WATER SPLASH
+========================================= */
+
+.arena-stage.matchup-rock-water.result-player
+.computer-fighter .fighter-symbol,
+
+.arena-stage.matchup-rock-water.result-opponent
+.player-fighter .fighter-symbol {
+  animation: waterBlocked 1.1s ease-out forwards;
+}
+
+.arena-stage.matchup-rock-water.result-player
+.computer-fighter .fighter-energy::after,
+
+.arena-stage.matchup-rock-water.result-opponent
+.player-fighter .fighter-energy::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(54, 169, 255, 0.85),
+      transparent 68%);
+  animation: waterSpray 1.2s ease-out forwards;
+}
+
+@keyframes waterBlocked {
+  0% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.2) translateY(-5px);
+  }
+
+  100% {
+    transform: scale(0.8) translateY(12px);
+    opacity: 0.4;
+  }
+}
+
+@keyframes waterSpray {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+/* =========================================
+   ELEMENTAL CLASH - FAST BATTLE ANIMATIONS
+========================================= */
+
+/* Battle effects container */
+
+.battle-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Projectile base */
+
+.battle-projectile {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* Impact */
+
+.battle-impact {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.2);
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,0.95),
+    rgba(255,185,66,0.7) 30%,
+    transparent 72%
+  );
+  will-change: transform, opacity;
+}
+
+/* =========================================
+   ATTACK DIRECTION
+========================================= */
+
+.arena-stage.clash-active.winner-player
+.battle-projectile {
+  animation: projectileFromLeft 0.65s ease-in forwards;
+}
+
+.arena-stage.clash-active.winner-opponent
+.battle-projectile {
+  animation: projectileFromRight 0.65s ease-in forwards;
+}
+
+@keyframes projectileFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate(-180px, -50%) scale(0.5);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(120px, -50%) scale(1.15);
+  }
+}
+
+@keyframes projectileFromRight {
+  0% {
+    opacity: 0;
+    transform: translate(150px, -50%) scale(0.5);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-150px, -50%) scale(1.15);
+  }
+}
+
+/* =========================================
+   FIREBALL
+========================================= */
+
+.arena-stage.attack-fire .battle-projectile {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fff9c4,
+    #ffbd42 30%,
+    #ff5722 65%,
+    #a91e08
+  );
+  box-shadow:
+    0 0 12px #ff9d32,
+    0 0 28px #ff5722,
+    0 0 45px rgba(255, 80, 20, 0.65);
+}
+
+.arena-stage.attack-fire .battle-projectile::after {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -18px;
+  width: 28px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ff6b25
+  );
+}
+
+/* =========================================
+   WATER BLAST
+========================================= */
+
+.arena-stage.attack-water .battle-projectile {
+  width: 45px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #ffffff,
+    #75e7ff 35%,
+    #168dff 75%
+  );
+  box-shadow:
+    0 0 15px #6ce7ff,
+    0 0 35px rgba(54,169,255,0.8);
+}
+
+/* =========================================
+   ROCK PROJECTILE
+========================================= */
+
+.arena-stage.attack-rock .battle-projectile {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(
+    145deg,
+    #e2d4ff,
+    #a78bfa 50%,
+    #574477
+  );
+  clip-path: polygon(
+    25% 0,
+    80% 12%,
+    100% 60%,
+    65% 100%,
+    10% 80%,
+    0 30%
+  );
+  box-shadow: 0 0 22px rgba(167,139,250,0.8);
+}
+
+/* =========================================
+   IMPACT ANIMATION
+========================================= */
+
+.arena-stage.clash-active .battle-impact {
+  animation: battleImpact 0.65s ease-out 0.55s forwards;
+}
+
+@keyframes battleImpact {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+/* =========================================
+   FIGHTER CHARGE
+========================================= */
+
+.arena-stage.clash-active.winner-player
+.player-fighter .fighter-symbol {
+  animation: fighterChargeLeft 0.7s ease-in-out;
+}
+
+.arena-stage.clash-active.winner-opponent
+.computer-fighter .fighter-symbol {
+  animation: fighterChargeRight 0.7s ease-in-out;
+}
+
+@keyframes fighterChargeLeft {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+
+  45% {
+    transform: translateX(18px) scale(1.12);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes fighterChargeRight {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+
+  45% {
+    transform: translateX(-18px) scale(1.12);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* =========================================
+   DEFEATED FIGHTER REACTION
+========================================= */
+
+.arena-stage.clash-active.winner-player
+.computer-fighter .fighter-symbol,
+.arena-stage.clash-active.winner-opponent
+.player-fighter .fighter-symbol {
+  animation: defeatedReaction 0.65s ease-in-out;
+  animation-delay: 0.55s;
+}
+
+@keyframes defeatedReaction {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  40% {
+    transform: scale(0.85) rotate(10deg);
+  }
+
+  100% {
+    transform: scale(0.75);
+    opacity: 0.65;
+  }
+}
+
+/* =========================================
+   DRAW - BOTH ELEMENTS COLLIDE
+========================================= */
+
+.arena-stage.clash-active.matchup-fire-fire
+.fighter-symbol,
+.arena-stage.clash-active.matchup-water-water
+.fighter-symbol,
+.arena-stage.clash-active.matchup-rock-rock
+.fighter-symbol {
+  animation: drawClash 0.75s ease-in-out;
+}
+
+@keyframes drawClash {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  35% {
+    transform: scale(1.18);
+  }
+
+  60% {
+    transform: scale(0.95);
+  }
+}
+
+/* =========================================
+   MOBILE PERFORMANCE
+========================================= */
+
+@media (max-width: 600px) {
+  .battle-projectile {
+    width: 25px;
+    height: 25px;
+  }
+
+  .arena-stage.clash-active
+  .fighter-symbol {
+    will-change: transform, opacity;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-projectile,
+  .battle-impact,
+  .arena-stage.clash-active .fighter-symbol {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+/* =========================================
+   ELEMENTAL CHARACTER VISIBILITY FIX
+========================================= */
+
+.arena-fighter .fighter-energy {
+  width: clamp(100px, 11vw, 140px);
+  height: clamp(110px, 12vw, 150px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  position: relative;
+  isolation: isolate;
+}
+
+.arena-fighter .fighter-symbol {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+  overflow: visible;
+  opacity: 1;
+  visibility: visible;
+}
+
+.arena-fighter .fighter-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 120px;
+  max-height: 140px;
+  overflow: visible;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Element-specific appearance */
+
+.arena-fighter .fire-art {
+  filter: drop-shadow(0 0 12px rgba(255, 113, 56, 0.65));
+}
+
+.arena-fighter .water-art {
+  filter: drop-shadow(0 0 12px rgba(54, 169, 255, 0.65));
+}
+
+.arena-fighter .rock-art {
+  filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.65));
+}
+
+/* Mobile sizing */
+
+@media (max-width: 600px) {
+  .arena-fighter .fighter-energy {
+    width: 75px;
+    height: 90px;
+  }
+
+  .arena-fighter .fighter-art {
+    width: 75px;
+    height: 90px;
+  }
+}
+/* =========================================
+   ELEMENTAL IDLE ANIMATIONS
+========================================= */
+
+/* Fire flickers and changes shape */
+.arena-stage:not(.clash-active):not(.result-player):not(.result-opponent):not(.result-draw)
+.fire-art {
+  transform-origin: center bottom;
+  animation: fireFlicker 1.1s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 10px rgba(255, 113, 56, 0.65))
+    drop-shadow(0 0 22px rgba(255, 80, 20, 0.3));
+}
+
+@keyframes fireFlicker {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1) rotate(-1deg);
+  }
+
+  25% {
+    transform: scaleX(0.96) scaleY(1.04) rotate(1deg);
+  }
+
+  50% {
+    transform: scaleX(1.04) scaleY(0.97) rotate(-1deg);
+  }
+
+  75% {
+    transform: scaleX(0.98) scaleY(1.03) rotate(1deg);
+  }
+}
+
+/* Water flows gently */
+.arena-stage:not(.clash-active):not(.result-player):not(.result-opponent):not(.result-draw)
+.water-art {
+  transform-origin: center;
+  animation: waterFlow 2.2s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 10px rgba(54, 169, 255, 0.65))
+    drop-shadow(0 0 20px rgba(54, 169, 255, 0.3));
+}
+
+@keyframes waterFlow {
+  0%, 100% {
+    transform: translateY(0) scaleX(1);
+  }
+
+  50% {
+    transform: translateY(-5px) scaleX(1.035);
+  }
+}
+
+/* Rock remains solid with subtle energy pulses */
+.arena-stage:not(.clash-active):not(.result-player):not(.result-opponent):not(.result-draw)
+.rock-art {
+  transform-origin: center;
+  animation: rockEnergy 2.8s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 10px rgba(167, 139, 250, 0.55));
+}
+
+@keyframes rockEnergy {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.4));
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.015);
+    filter: drop-shadow(0 0 17px rgba(167, 139, 250, 0.85));
+  }
+}
+
+/* Keep animations lightweight on mobile */
+@media (max-width: 600px) {
+  .arena-stage .fighter-art {
+    will-change: transform;
+  }
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .arena-stage .fighter-art {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* =========================================
+   ELEMENTAL IDLE ANIMATIONS - STAGE 1
+========================================= */
+
+/* Shared character animation settings */
+
+.arena-fighter .fighter-art {
+  transform-origin: 50% 85%;
+  backface-visibility: hidden;
+}
+
+/* =========================================
+   FIRE - FLICKER AND STRETCH
+========================================= */
+
+.arena-fighter .fire-art {
+  animation: fireIdle 1.15s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+@keyframes fireIdle {
+  0%, 100% {
+    transform: translateY(0) scale(1, 1);
+    filter: drop-shadow(0 0 10px rgba(255, 113, 56, 0.55));
+  }
+
+  25% {
+    transform: translateY(-3px) scale(0.97, 1.04);
+    filter: drop-shadow(0 0 14px rgba(255, 150, 55, 0.7));
+  }
+
+  55% {
+    transform: translateY(-1px) scale(1.03, 0.97);
+    filter: drop-shadow(0 0 17px rgba(255, 90, 35, 0.75));
+  }
+
+  75% {
+    transform: translateY(-4px) scale(0.98, 1.05);
+  }
+}
+
+/* =========================================
+   WATER - FLOW AND FLOAT
+========================================= */
+
+.arena-fighter .water-art {
+  animation: waterIdle 2.4s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+@keyframes waterIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg) scale(1);
+    filter: drop-shadow(0 0 10px rgba(54, 169, 255, 0.5));
+  }
+
+  30% {
+    transform: translateY(-4px) rotate(1deg) scale(1.025, 0.98);
+    filter: drop-shadow(0 0 14px rgba(54, 190, 255, 0.7));
+  }
+
+  65% {
+    transform: translateY(-2px) rotate(-1deg) scale(0.98, 1.025);
+  }
+}
+
+/* =========================================
+   ROCK - SOLID FLOAT AND ENERGY PULSE
+========================================= */
+
+.arena-fighter .rock-art {
+  animation: rockIdle 2.8s ease-in-out infinite;
+  transform-origin: 50% 85%;
+}
+
+@keyframes rockIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+    filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(0.8deg);
+    filter: drop-shadow(0 0 16px rgba(167, 139, 250, 0.8));
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-fighter .fire-art,
+  .arena-fighter .water-art,
+  .arena-fighter .rock-art {
+    animation: none !important;
+  }
+}
+/* =========================================
+   STAGE 2 - COUNTDOWN ENERGY BUILD-UP
+========================================= */
+
+/* Energy surrounding both fighters */
+
+.arena-stage.arena-active .fighter-energy {
+  animation: countdownEnergy 0.9s ease-in-out infinite;
+}
+
+@keyframes countdownEnergy {
+  0%, 100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.45);
+    transform: scale(1.06);
+  }
+}
+
+/* Lightning symbol pulses during countdown */
+
+.arena-stage.arena-active .fighter-symbol {
+  animation: countdownPulse 0.65s ease-in-out infinite;
+  color: #ffd166;
+  filter: drop-shadow(0 0 8px rgba(255, 209, 102, 0.8));
+}
+
+@keyframes countdownPulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+/* Centre countdown ring gathers energy */
+
+.arena-stage.arena-active .arena-energy-ring {
+  animation: countdownRing 0.8s ease-in-out infinite;
+}
+
+@keyframes countdownRing {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(255, 190, 80, 0.25);
+  }
+
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 28px rgba(255, 190, 80, 0.75);
+  }
+}
+
+/* Countdown number */
+
+.arena-stage.arena-active .arena-energy-core {
+  animation: countdownNumber 0.8s ease-out infinite;
+}
+
+@keyframes countdownNumber {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.5;
+  }
+
+  45% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   CLASH - FIGHTERS SURGE TOWARDS CENTRE
+========================================= */
+
+.arena-stage.clash-active .player-fighter .fighter-symbol {
+  animation: clashPlayerEntrance 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+.arena-stage.clash-active .computer-fighter .fighter-symbol {
+  animation: clashComputerEntrance 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+
+@keyframes clashPlayerEntrance {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+
+  55% {
+    transform: translateX(24px) scale(1.2);
+    filter: brightness(1.8);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes clashComputerEntrance {
+  0% {
+    transform: translateX(0) scale(1);
+  }
+
+  55% {
+    transform: translateX(-24px) scale(1.2);
+    filter: brightness(1.8);
+  }
+
+  100% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* Centre flash during CLASH */
+
+.arena-stage.clash-active .arena-energy-ring {
+  animation: clashCentreFlash 0.42s ease-out both;
+}
+
+@keyframes clashCentreFlash {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  45% {
+    transform: scale(1.35);
+    filter: brightness(2);
+    box-shadow: 0 0 35px rgba(255, 200, 90, 0.9);
+  }
+
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-stage.arena-active .fighter-energy,
+  .arena-stage.arena-active .fighter-symbol,
+  .arena-stage.arena-active .arena-energy-ring,
+  .arena-stage.arena-active .arena-energy-core,
+  .arena-stage.clash-active .fighter-symbol,
+  .arena-stage.clash-active .arena-energy-ring {
+    animation: none !important;
+  }
+}
+/* =========================================
+   ELEMENTAL CLASH - ORGANIC FIRE ANIMATION
+========================================= */
+
+.arena-fighter .fire-art {
+  overflow: visible;
+  animation: fireFloat 1.8s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* Main body flicker */
+
+.fire-body {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fireBody 0.75s ease-in-out infinite alternate;
+}
+
+/* Atmospheric glow */
+
+.fire-atmosphere {
+  animation: fireAtmosphere 1.1s ease-in-out infinite alternate;
+}
+
+/* Individual flame tongues */
+
+.fire-tongue {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.fire-left {
+  animation: fireLeft 0.72s ease-in-out infinite alternate;
+}
+
+.fire-right {
+  animation: fireRight 0.85s ease-in-out infinite alternate;
+}
+
+.fire-center {
+  animation: fireCenter 0.58s ease-in-out infinite alternate;
+}
+
+.fire-inner-tongue {
+  animation: fireInnerTongue 0.68s ease-in-out infinite alternate;
+}
+
+/* Yellow core */
+
+.fire-core {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fireCore 0.55s ease-in-out infinite alternate;
+}
+
+.fire-highlight {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: fireHighlight 0.9s ease-in-out infinite alternate;
+}
+
+/* =========================================
+   FIRE MOVEMENT
+========================================= */
+
+@keyframes fireFloat {
+  0%, 100% {
+    transform: translateY(0) scaleX(1);
+  }
+
+  50% {
+    transform: translateY(-2px) scaleX(1.025);
+  }
+}
+
+@keyframes fireBody {
+  0% {
+    transform: scaleX(0.97) scaleY(0.96) skewX(-1deg);
+  }
+
+  50% {
+    transform: scaleX(1.03) scaleY(1.04) skewX(1deg);
+  }
+
+  100% {
+    transform: scaleX(0.98) scaleY(1.02) skewX(-1.5deg);
+  }
+}
+
+@keyframes fireAtmosphere {
+  from {
+    opacity: 0.3;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(1.15);
+  }
+}
+
+/* Left flame bends and stretches */
+
+@keyframes fireLeft {
+  0% {
+    transform: rotate(-10deg) scaleY(0.85) translateX(-2px);
+  }
+
+  50% {
+    transform: rotate(8deg) scaleY(1.18) translateX(2px);
+  }
+
+  100% {
+    transform: rotate(-4deg) scaleY(1.05) translateX(-1px);
+  }
+}
+
+/* Right flame moves independently */
+
+@keyframes fireRight {
+  0% {
+    transform: rotate(9deg) scaleY(1.15) translateX(2px);
+  }
+
+  50% {
+    transform: rotate(-8deg) scaleY(0.86) translateX(-2px);
+  }
+
+  100% {
+    transform: rotate(5deg) scaleY(1.12);
+  }
+}
+
+/* Central flame stretches upwards */
+
+@keyframes fireCenter {
+  from {
+    transform: scaleY(0.82) scaleX(1.05) rotate(-3deg);
+  }
+
+  to {
+    transform: scaleY(1.22) scaleX(0.9) rotate(4deg);
+  }
+}
+
+/* Inner tongue flickers */
+
+@keyframes fireInnerTongue {
+  0% {
+    transform: rotate(-5deg) scaleY(0.9);
+  }
+
+  50% {
+    transform: rotate(6deg) scaleY(1.16);
+  }
+
+  100% {
+    transform: rotate(-2deg) scaleY(0.96);
+  }
+}
+
+/* Core flickering */
+
+@keyframes fireCore {
+  from {
+    transform: scaleX(0.9) scaleY(0.88);
+    opacity: 0.85;
+  }
+
+  to {
+    transform: scaleX(1.08) scaleY(1.12);
+    opacity: 1;
+  }
+}
+
+@keyframes fireHighlight {
+  from {
+    transform: translateY(2px) scale(0.85);
+    opacity: 0.5;
+  }
+
+  to {
+    transform: translateY(-2px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   EMBERS - MORE PARTICLES AND MOVEMENT
+========================================= */
+
+.fire-embers {
+  fill: #ffd65b;
+}
+
+.ember {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.ember-1 {
+  animation: emberDrift 1.8s 0s infinite ease-out;
+}
+
+.ember-2 {
+  animation: emberDrift 2.1s 0.4s infinite ease-out;
+}
+
+.ember-3 {
+  animation: emberDrift 1.7s 0.7s infinite ease-out;
+}
+
+.ember-4 {
+  animation: emberDrift 2s 0.2s infinite ease-out;
+}
+
+.ember-5 {
+  animation: emberDrift 1.9s 0.9s infinite ease-out;
+}
+
+.ember-6 {
+  animation: emberDrift 2.2s 0.5s infinite ease-out;
+}
+
+.ember-7 {
+  animation: emberDrift 1.8s 1.1s infinite ease-out;
+}
+
+.ember-8 {
+  animation: emberDrift 2.1s 0.8s infinite ease-out;
+}
+
+.ember-9 {
+  animation: emberDrift 1.7s 1.3s infinite ease-out;
+}
+
+.ember-10 {
+  animation: emberDrift 2.3s 0.3s infinite ease-out;
+}
+
+.ember-11 {
+  animation: emberDrift 1.9s 1.5s infinite ease-out;
+}
+
+.ember-12 {
+  animation: emberDrift 2s 1s infinite ease-out;
+}
+
+@keyframes emberDrift {
+  0% {
+    transform: translate(0, 8px) scale(0.3);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  45% {
+    transform: translate(4px, -13px) scale(1);
+    opacity: 0.9;
+  }
+
+  75% {
+    transform: translate(-3px, -30px) scale(0.65);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: translate(5px, -43px) scale(0.1);
+    opacity: 0;
+  }
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-fighter .fire-art,
+  .fire-body,
+  .fire-atmosphere,
+  .fire-tongue,
+  .fire-core,
+  .fire-highlight,
+  .ember {
+    animation: none !important;
+  }
+}
+/* =========================================
+   FIRE WEBP - ARENA ENHANCEMENTS
+========================================= */
+
+/* Give the Fire element more breathing room */
+.arena-fighter:has(.fire-art) .fighter-energy {
+  width: 190px;
+  height: 170px;
+  min-width: 190px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+
+  overflow: visible;
+  isolation: isolate;
+}
+
+/* Allow the full animation to display */
+.arena-fighter:has(.fire-art) .fighter-symbol {
+  width: 190px;
+  height: 160px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: visible;
+  background: transparent;
+}
+
+/* Fire animation image */
+.arena-fighter .fire-art {
+  display: block;
+
+  width: 190px !important;
+  height: auto !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  object-fit: contain;
+  object-position: center;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(0 0 9px rgba(255, 190, 55, 0.65))
+    drop-shadow(0 0 20px rgba(255, 90, 20, 0.4))
+    drop-shadow(0 0 32px rgba(255, 45, 10, 0.2));
+
+  transform-origin: center bottom;
+
+  animation: fireWebpFloat 2.4s ease-in-out infinite;
+
+  will-change: transform;
+}
+
+/* Subtle external movement.
+   The actual flame animation remains inside the WebP. */
+@keyframes fireWebpFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-3px) scale(1.015);
+  }
+}
+
+/* Give Fire a warm atmospheric glow */
+.arena-fighter:has(.fire-art)::before {
+  content: '';
+
+  position: absolute;
+
+  width: 125px;
+  height: 110px;
+
+  left: 50%;
+  top: 45%;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 115, 25, 0.20),
+    rgba(255, 65, 10, 0.08) 50%,
+    transparent 75%
+  );
+
+  filter: blur(18px);
+
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Keep labels clear of the larger artwork */
+.arena-fighter:has(.fire-art) .fighter-label {
+  margin-top: 4px;
+}
+
+/* =========================================
+   FIRE - MOBILE OPTIMISATION
+========================================= */
+
+@media (max-width: 600px) {
+
+  .arena-fighter:has(.fire-art) .fighter-energy {
+    width: 148px;
+    height: 135px;
+    min-width: 148px;
+  }
+
+  .arena-fighter:has(.fire-art) .fighter-symbol {
+    width: 148px;
+    height: 120px;
+  }
+
+  .arena-fighter .fire-art {
+    width: 148px !important;
+  }
+
+  .arena-fighter:has(.fire-art) .fighter-label {
+    margin-top: 2px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-fighter .fire-art {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+/* =========================================
+   FIRE - HIGH QUALITY RENDERING
+========================================= */
+
+.arena-fighter .fire-art {
+  image-rendering: auto;
+  object-fit: contain;
+  object-position: center;
+
+  filter:
+    drop-shadow(0 0 5px rgba(255, 230, 120, 0.65))
+    drop-shadow(0 0 14px rgba(255, 115, 25, 0.55))
+    drop-shadow(0 0 28px rgba(255, 45, 10, 0.3));
+
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Keep the full flame visible */
+.arena-fighter:has(.fire-art) .fighter-energy,
+.arena-fighter:has(.fire-art) .fighter-symbol {
+  overflow: visible;
+}
+
+/* Smooth floating movement */
+.arena-fighter .fire-art {
+  animation: firePremiumFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes firePremiumFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(0, -3px, 0) scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-fighter .fire-art {
+    animation: none !important;
+  }
+}
+/* WATER - FOUNTAIN ANIMATION */
+
+.arena-fighter .water-art {
+  width: 155px;
+  height: 165px;
+  object-fit: contain;
+  object-position: center;
+
+  /* Animation is contained in the WebP */
+  animation: none !important;
+  transform: none;
+
+  filter:
+    drop-shadow(0 0 8px rgba(0, 170, 255, 0.55))
+    drop-shadow(0 0 20px rgba(0, 110, 255, 0.3));
+}
+
+@media (max-width: 600px) {
+  .arena-fighter .water-art {
+    width: 115px;
+    height: 125px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-fighter .water-art {
+    animation: none !important;
+  }
+}
+/* =========================================
+   ELEMENTAL CLASH - ENHANCED ARENA EFFECTS
+========================================= */
+
+.arena-stage {
+  --impact-color: #f5b942;
+}
+
+/* Keep effects above the arena background */
+
+.battle-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   FIGHTER ENERGY CHARGE
+========================================= */
+
+.arena-stage.clash-active .fighter-energy {
+  animation: fighterCharge 0.85s ease-out;
+}
+
+@keyframes fighterCharge {
+  0% {
+    filter: brightness(1);
+  }
+
+  35% {
+    filter: brightness(1.8);
+    box-shadow: 0 0 30px var(--fighter-color);
+  }
+
+  65% {
+    filter: brightness(1.35);
+  }
+
+  100% {
+    filter: brightness(1);
+  }
+}
+
+/* =========================================
+   PROJECTILE MOVEMENT
+========================================= */
+
+.arena-stage.clash-active.winner-player
+.battle-projectile {
+  animation: projectilePlayer 0.65s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+.arena-stage.clash-active.winner-opponent
+.battle-projectile {
+  animation: projectileComputer 0.65s cubic-bezier(.2,.7,.3,1) forwards;
+}
+
+@keyframes projectilePlayer {
+  0% {
+    opacity: 0;
+    transform: translate(-170px, -50%) scale(.35);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(-15px, -50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(5px, -50%) scale(.8);
+  }
+}
+
+@keyframes projectileComputer {
+  0% {
+    opacity: 0;
+    transform: translate(140px, -50%) scale(.35);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(-15px, -50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(5px, -50%) scale(.8);
+  }
+}
+
+/* =========================================
+   FIRE PROJECTILE
+========================================= */
+
+.arena-stage.attack-fire {
+  --impact-color: #ff7138;
+}
+
+.arena-stage.attack-fire .battle-projectile {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffbd0,
+    #ffdf54 25%,
+    #ff7627 60%,
+    #d92712
+  );
+
+  box-shadow:
+    0 0 12px #ffd45a,
+    0 0 25px #ff7138,
+    0 0 45px rgba(255, 75, 20, .65);
+}
+
+.arena-stage.attack-fire .battle-projectile::after {
+  content: '';
+  position: absolute;
+  width: 45px;
+  height: 18px;
+  left: -30px;
+  top: 8px;
+  border-radius: 50%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 100, 30, .8)
+  );
+
+  filter: blur(5px);
+}
+
+/* =========================================
+   WATER PROJECTILE
+========================================= */
+
+.arena-stage.attack-water {
+  --impact-color: #36a9ff;
+}
+
+.arena-stage.attack-water .battle-projectile {
+  width: 42px;
+  height: 29px;
+  border-radius: 70% 35% 70% 35%;
+
+  background: linear-gradient(
+    135deg,
+    #e9ffff,
+    #70e5ff 40%,
+    #168dff 85%
+  );
+
+  box-shadow:
+    0 0 12px #9af2ff,
+    0 0 28px rgba(54, 169, 255, .85);
+}
+
+/* =========================================
+   ROCK PROJECTILE
+========================================= */
+
+.arena-stage.attack-rock {
+  --impact-color: #a78bfa;
+}
+
+.arena-stage.attack-rock .battle-projectile {
+  width: 38px;
+  height: 38px;
+
+  background: linear-gradient(
+    145deg,
+    #eee6ff,
+    #a78bfa 48%,
+    #574477
+  );
+
+  clip-path: polygon(
+    25% 0,
+    80% 12%,
+    100% 60%,
+    65% 100%,
+    10% 80%,
+    0 30%
+  );
+
+  filter: drop-shadow(0 0 12px #a78bfa);
+}
+
+/* =========================================
+   IMPACT BURST
+========================================= */
+
+.arena-stage.clash-active .battle-impact {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    var(--impact-color) 22%,
+    transparent 72%
+  );
+
+  animation: elementalImpact .55s ease-out .42s both;
+}
+
+.battle-impact::before,
+.battle-impact::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 3px solid var(--impact-color);
+  border-radius: 50%;
+}
+
+.battle-impact::before {
+  animation: impactRing .65s ease-out .42s both;
+}
+
+.battle-impact::after {
+  inset: 8px;
+  border-color: rgba(255,255,255,.9);
+  animation: impactCore .45s ease-out .42s both;
+}
+
+@keyframes elementalImpact {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.15);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2);
+  }
+}
+
+@keyframes impactRing {
+  0% {
+    opacity: .9;
+    transform: scale(.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes impactCore {
+  0% {
+    opacity: 1;
+    transform: scale(.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+/* =========================================
+   WINNER HIGHLIGHT
+========================================= */
+
+.arena-stage.result-player
+.player-fighter .fighter-energy,
+.arena-stage.result-opponent
+.computer-fighter .fighter-energy {
+  box-shadow:
+    0 0 15px var(--fighter-color),
+    0 0 35px var(--fighter-color);
+}
+
+/* Losing fighter fades slightly */
+
+.arena-stage.result-player
+.computer-fighter .fighter-symbol,
+.arena-stage.result-opponent
+.player-fighter .fighter-symbol {
+  opacity: .48;
+  filter: grayscale(.45);
+}
+
+/* =========================================
+   DRAW EFFECT
+========================================= */
+
+.arena-stage.result-draw .fighter-energy {
+  animation: drawEnergy .75s ease-in-out;
+}
+
+@keyframes drawEnergy {
+  0%, 100% {
+    filter: brightness(1);
+  }
+
+  40% {
+    filter: brightness(1.8);
+    box-shadow: 0 0 30px rgba(245,185,66,.7);
+  }
+}
+
+/* =========================================
+   MOBILE PERFORMANCE
+========================================= */
+
+@media (max-width: 600px) {
+  .battle-projectile {
+    width: 25px;
+    height: 25px;
+  }
+
+  .battle-impact {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .arena-stage.clash-active *,
+  .arena-stage.result-draw .fighter-energy {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* =========================================
+   ELEMENTAL CLASH - FINAL BATTLE EFFECTS
+========================================= */
+
+/* Effects are positioned over the fighters */
+.arena-fighters {
+  position: relative;
+}
+
+.battle-effects {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* =========================================
+   PROJECTILE BASE
+========================================= */
+
+.battle-projectile {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* Player attacks from the left */
+.arena-stage.clash-active.winner-player
+.battle-projectile {
+  animation: finalProjectilePlayer 0.65s ease-in forwards;
+}
+
+/* Computer attacks from the right */
+.arena-stage.clash-active.winner-opponent
+.battle-projectile {
+  animation: finalProjectileComputer 0.65s ease-in forwards;
+}
+
+@keyframes finalProjectilePlayer {
+  0% {
+    opacity: 0;
+    transform: translate(-170px, -50%) scale(0.4);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-15px, -50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(5px, -50%) scale(0.8);
+  }
+}
+
+@keyframes finalProjectileComputer {
+  0% {
+    opacity: 0;
+    transform: translate(140px, -50%) scale(0.4);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-15px, -50%) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(5px, -50%) scale(0.8);
+  }
+}
+
+/* =========================================
+   FIRE PROJECTILE
+========================================= */
+
+.arena-stage.attack-fire {
+  --impact-color: #ff7138;
+}
+
+.arena-stage.attack-fire .battle-projectile {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #fffbd0,
+    #ffdf54 25%,
+    #ff7627 60%,
+    #d92712
+  );
+  box-shadow:
+    0 0 12px #ffd45a,
+    0 0 25px #ff7138,
+    0 0 45px rgba(255, 75, 20, 0.7);
+}
+
+.arena-stage.attack-fire .battle-projectile::after {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 9px;
+  width: 35px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 100, 30, 0.9)
+  );
+  filter: blur(4px);
+}
+
+/* =========================================
+   WATER PROJECTILE
+========================================= */
+
+.arena-stage.attack-water {
+  --impact-color: #36a9ff;
+}
+
+.arena-stage.attack-water .battle-projectile {
+  width: 43px;
+  height: 29px;
+  border-radius: 70% 35% 70% 35%;
+  background: linear-gradient(
+    135deg,
+    #e9ffff,
+    #70e5ff 40%,
+    #168dff 85%
+  );
+  box-shadow:
+    0 0 12px #9af2ff,
+    0 0 28px rgba(54, 169, 255, 0.9);
+}
+
+/* =========================================
+   ROCK PROJECTILE
+========================================= */
+
+.arena-stage.attack-rock {
+  --impact-color: #a78bfa;
+}
+
+.arena-stage.attack-rock .battle-projectile {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(
+    145deg,
+    #eee6ff,
+    #a78bfa 48%,
+    #574477
+  );
+  clip-path: polygon(
+    25% 0,
+    80% 12%,
+    100% 60%,
+    65% 100%,
+    10% 80%,
+    0 30%
+  );
+  filter: drop-shadow(0 0 12px #a78bfa);
+}
+
+/* =========================================
+   CENTRAL IMPACT
+========================================= */
+
+.battle-impact {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    var(--impact-color, #f5b942) 25%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%) scale(0.2);
+}
+
+.arena-stage.clash-active .battle-impact {
+  animation: finalImpactFlash 0.65s ease-out 0.42s forwards;
+}
+
+@keyframes finalImpactFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.1);
+  }
+}
+
+/* =========================================
+   SHARED DESTRUCTION POSITION
+========================================= */
+
+.impact-effect {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* =========================================
+   FIRE DEFEATS ROCK
+   Rock shatters into burning fragments
+========================================= */
+
+.stone-fragment {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 15px;
+  height: 13px;
+  background: linear-gradient(
+    145deg,
+    #d8b6ff,
+    #8055bd 55%,
+    #39234f
+  );
+  clip-path: polygon(
+    20% 0,
+    100% 18%,
+    82% 100%,
+    0 75%
+  );
+  opacity: 0;
+  box-shadow: 0 0 9px #ff7138;
+  animation: finalStoneShatter 0.7s ease-out 0.35s forwards;
+}
+
+.fragment-1 { --x: -65px; --y: -55px; --r: -45deg; }
+.fragment-2 { --x: 55px; --y: -58px; --r: 70deg; }
+.fragment-3 { --x: -75px; --y: 20px; --r: 110deg; }
+.fragment-4 { --x: 75px; --y: 30px; --r: -90deg; }
+.fragment-5 { --x: -25px; --y: 70px; --r: 35deg; }
+.fragment-6 { --x: 30px; --y: -75px; --r: 140deg; }
+
+@keyframes finalStoneShatter {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0) scale(0.2);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--r))
+      scale(1.3);
+    background: linear-gradient(
+      145deg,
+      #ffb34d,
+      #e64a1d 60%,
+      #572018
+    );
+  }
+}
+
+/* Burning embers */
+
+.burning-ember {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd45c;
+  box-shadow:
+    0 0 7px #ffb12e,
+    0 0 14px #ff4b16;
+  opacity: 0;
+  animation: finalEmberBurst 0.7s ease-out 0.35s forwards;
+}
+
+.ember-1 { --x: -65px; --y: -65px; }
+.ember-2 { --x: 62px; --y: -48px; }
+.ember-3 { --x: -80px; --y: 5px; }
+.ember-4 { --x: 75px; --y: 40px; }
+.ember-5 { --x: -28px; --y: 75px; }
+.ember-6 { --x: 35px; --y: -78px; }
+
+@keyframes finalEmberBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.1);
+  }
+}
+
+/* =========================================
+   WATER DEFEATS FIRE
+   Splash followed by steam
+========================================= */
+
+.water-splash {
+  position: absolute;
+  left: -25px;
+  top: -16px;
+  width: 50px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #e7fbff 0%,
+    #69dfff 35%,
+    #168dff 75%,
+    transparent 100%
+  );
+  opacity: 0;
+}
+
+.fire-extinguish .splash-core {
+  animation: finalExtinguishSplash 0.6s ease-out 0.35s forwards;
+}
+
+@keyframes finalExtinguishSplash {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.6, 0.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.3, 0.35);
+  }
+}
+
+/* Flying water droplets */
+
+.water-droplet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 13px;
+  border-radius: 70% 30% 65% 35%;
+  background: linear-gradient(
+    145deg,
+    #d8fbff,
+    #35baff 65%,
+    #0876d6
+  );
+  box-shadow: 0 0 7px rgba(65, 190, 255, 0.7);
+  opacity: 0;
+  animation: finalWaterBurst 0.7s ease-out 0.35s forwards;
+}
+
+.droplet-1 { --x: -55px; --y: -45px; }
+.droplet-2 { --x: 52px; --y: -48px; }
+.droplet-3 { --x: -72px; --y: 15px; }
+.droplet-4 { --x: 70px; --y: 25px; }
+.droplet-5 { --x: -25px; --y: 60px; }
+.droplet-6 { --x: 30px; --y: -65px; }
+
+@keyframes finalWaterBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.65);
+  }
+}
+
+/* Steam */
+
+.steam-cloud {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 24px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(220, 244, 255, 0.8);
+  filter: blur(5px);
+  opacity: 0;
+  animation: finalSteamRise 0.8s ease-out 0.4s forwards;
+}
+
+.steam-1 { --x: -25px; --y: -55px; }
+.steam-2 { --x: 5px; --y: -70px; }
+.steam-3 { --x: 28px; --y: -48px; }
+
+@keyframes finalSteamRise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+
+  35% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(1.6);
+  }
+}
+
+/* =========================================
+   ROCK DEFEATS WATER
+   Heavy impact and water explosion
+========================================= */
+
+.water-destruction .splash-core {
+  animation: finalWaterExplosion 0.65s ease-out 0.35s forwards;
+}
+
+@keyframes finalWaterExplosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.7, 1.4);
+  }
+}
+
+.water-destruction .water-droplet {
+  animation-duration: 0.75s;
+}
+
+.impact-ring {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border: 3px solid rgba(105, 218, 255, 0.9);
+  border-radius: 50%;
+  opacity: 0;
+  animation: finalShockwave 0.7s ease-out 0.35s forwards;
+}
+
+@keyframes finalShockwave {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  25% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+/* =========================================
+   DRAW - COMBINED ENERGY BURST
+========================================= */
+
+.draw-energy {
+  position: absolute;
+  left: -8px;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  opacity: 0;
+  background: #f5d36a;
+  box-shadow:
+    0 0 12px #f5d36a,
+    0 0 25px #a78bfa;
+  animation: finalDrawBurst 0.7s ease-out 0.25s forwards;
+}
+
+.energy-1 { --x: -65px; --y: -55px; }
+.energy-2 { --x: 65px; --y: -55px; }
+.energy-3 { --x: -65px; --y: 55px; }
+.energy-4 { --x: 65px; --y: 55px; }
+
+@keyframes finalDrawBurst {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.2);
+  }
+}
+
+/* =========================================
+   MOBILE PERFORMANCE
+========================================= */
+
+@media (max-width: 600px) {
+  .stone-fragment {
+    width: 11px;
+    height: 10px;
+  }
+
+  .water-droplet {
+    width: 7px;
+    height: 10px;
+  }
+
+  .steam-cloud {
+    filter: blur(3px);
+  }
+
+  .battle-impact {
+    width: 65px;
+    height: 65px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .battle-projectile,
+  .battle-impact,
+  .stone-fragment,
+  .burning-ember,
+  .water-splash,
+  .water-droplet,
+  .steam-cloud,
+  .impact-ring,
+  .draw-energy {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* =========================================
+   FIRE DEFEATS ROCK - SHATTER ANIMATION FIX
+========================================= */
+
+/* PLAYER FIRE defeats COMPUTER ROCK */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.computer-fighter .fighter-symbol,
+
+/* COMPUTER FIRE defeats PLAYER ROCK */
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.player-fighter .fighter-symbol {
+  animation: rockShatterHide 0.85s ease-out 0.15s forwards !important;
+  transform-origin: center center;
+}
+
+/* Rock breaking animation */
+@keyframes rockShatterHide {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1.12) rotate(-5deg);
+    filter: brightness(1.8);
+  }
+
+  45% {
+    opacity: 0.9;
+    transform: scale(0.95) rotate(7deg);
+    filter: brightness(2.2) sepia(0.6);
+  }
+
+  70% {
+    opacity: 0.45;
+    transform: scale(0.65) rotate(-12deg);
+    filter: brightness(1.8) sepia(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(25deg);
+    filter: brightness(2) sepia(1);
+  }
+}
+
+/* Position fragments around the defeated Rock */
+
+/* Computer Rock is defeated */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.rock-destruction {
+  left: 75%;
+  top: 45%;
+}
+
+/* Player Rock is defeated */
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.rock-destruction {
+  left: 25%;
+  top: 45%;
+}
+
+/* Make stone fragments more visible */
+.rock-destruction .stone-fragment {
+  width: 21px;
+  height: 19px;
+  z-index: 20;
+  box-shadow:
+    0 0 8px rgba(255, 145, 45, 0.9),
+    0 0 16px rgba(255, 65, 20, 0.65);
+}
+
+/* Give the fragments more explosive movement */
+.rock-destruction .fragment-1 {
+  --x: -65px;
+  --y: -55px;
+}
+
+.rock-destruction .fragment-2 {
+  --x: 65px;
+  --y: -60px;
+}
+
+.rock-destruction .fragment-3 {
+  --x: -85px;
+  --y: 15px;
+}
+
+.rock-destruction .fragment-4 {
+  --x: 85px;
+  --y: 35px;
+}
+
+.rock-destruction .fragment-5 {
+  --x: -25px;
+  --y: 75px;
+}
+
+.rock-destruction .fragment-6 {
+  --x: 30px;
+  --y: -85px;
+}
+
+/* Burning fragments */
+.rock-destruction .burning-ember {
+  z-index: 21;
+}
+/* =====================================================
+   CINEMATIC FIRE vs ROCK DESTRUCTION
+   ===================================================== */
+
+/* Explosion position and base */
+.arena-fighters {
+  position: relative;
+  overflow: visible;
+}
+
+.battle-effects {
+  overflow: visible !important;
+}
+
+.rock-blast {
+  position: absolute;
+  top: 48%;
+  left: 75%;
+  width: 1px;
+  height: 1px;
+  z-index: 20;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Position explosion at the losing fighter */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.rock-blast {
+  left: 75%;
+}
+
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.rock-blast {
+  left: 25%;
+}
+
+/* Make the losing Rock burst apart */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.computer-fighter .fighter-symbol,
+
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.player-fighter .fighter-symbol {
+  animation: rockCharacterBurst 0.72s ease-out 0.12s forwards !important;
+  transform-origin: center;
+}
+
+@keyframes rockCharacterBurst {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.12) rotate(-5deg);
+    filter: brightness(2.5);
+  }
+
+  45% {
+    opacity: 0.85;
+    transform: scale(0.9) rotate(8deg);
+    filter: brightness(1.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.25) rotate(25deg);
+    filter: brightness(2);
+  }
+}
+
+/* Initial white-yellow flash */
+.rock-blast-flash {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: -9px;
+  top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 0 15px 8px #fff,
+    0 0 35px 18px #ffdc70,
+    0 0 65px 30px #ff6b16;
+  opacity: 0;
+  animation: rockFlash 0.55s ease-out 0.12s forwards;
+}
+
+@keyframes rockFlash {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(2.8);
+  }
+
+  45% {
+    opacity: 0.9;
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+}
+
+/* Expanding shockwave */
+.rock-blast-ring {
+  position: absolute;
+  width: 35px;
+  height: 35px;
+  left: -17px;
+  top: -17px;
+  border: 4px solid #ffca57;
+  border-radius: 50%;
+  box-shadow:
+    0 0 12px #ff8a22,
+    inset 0 0 12px #ff8a22;
+  opacity: 0;
+  animation: rockShockwave 0.65s ease-out 0.16s forwards;
+}
+
+@keyframes rockShockwave {
+  0% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(5.5);
+  }
+}
+
+/* Glowing explosion centre */
+.rock-blast-core {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  left: -27px;
+  top: -27px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    #fff2a6 20%,
+    #ff9b28 45%,
+    rgba(255, 75, 10, 0) 75%
+  );
+  opacity: 0;
+  animation: rockCoreExplosion 0.55s ease-out 0.13s forwards;
+}
+
+@keyframes rockCoreExplosion {
+  0% {
+    opacity: 0;
+    transform: scale(0.1);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1.7);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(2.8);
+  }
+}
+
+/* Rock fragments */
+.rock-shards {
+  position: absolute;
+  inset: 0;
+}
+
+.rock-shard {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--size, 15px);
+  height: var(--size, 15px);
+  background: linear-gradient(
+    135deg,
+    #c5a8ed,
+    #7950ad 48%,
+    #35234e
+  );
+  border: 1px solid rgba(224, 197, 255, 0.65);
+  clip-path: polygon(
+    50% 0%,
+    100% 28%,
+    78% 100%,
+    15% 82%,
+    0% 30%
+  );
+  opacity: 0;
+  animation: rockShardFly 0.72s cubic-bezier(0.12, 0.65, 0.25, 1)
+    0.2s forwards;
+}
+
+@keyframes rockShardFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.3);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  65% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--rotation))
+      scale(0.55);
+  }
+}
+
+/* Individual fragment sizes and flight directions */
+.rock-shard-1  { --size: 25px; --x: -75px; --y: -80px; --rotation: 210deg; }
+.rock-shard-2  { --size: 19px; --x: 65px; --y: -95px; --rotation: 320deg; }
+.rock-shard-3  { --size: 22px; --x: 105px; --y: -30px; --rotation: 160deg; }
+.rock-shard-4  { --size: 16px; --x: -110px; --y: -25px; --rotation: 270deg; }
+.rock-shard-5  { --size: 28px; --x: 80px; --y: 75px; --rotation: 420deg; }
+.rock-shard-6  { --size: 20px; --x: -65px; --y: 90px; --rotation: 180deg; }
+.rock-shard-7  { --size: 13px; --x: 135px; --y: 45px; --rotation: 300deg; }
+.rock-shard-8  { --size: 17px; --x: -140px; --y: 55px; --rotation: 250deg; }
+.rock-shard-9  { --size: 24px; --x: 35px; --y: -125px; --rotation: 390deg; }
+.rock-shard-10 { --size: 15px; --x: -35px; --y: 125px; --rotation: 180deg; }
+.rock-shard-11 { --size: 12px; --x: 155px; --y: -75px; --rotation: 300deg; }
+.rock-shard-12 { --size: 18px; --x: -155px; --y: -85px; --rotation: 230deg; }
+.rock-shard-13 { --size: 14px; --x: 110px; --y: -115px; --rotation: 350deg; }
+.rock-shard-14 { --size: 21px; --x: -105px; --y: 115px; --rotation: 420deg; }
+.rock-shard-15 { --size: 11px; --x: 175px; --y: 15px; --rotation: 190deg; }
+.rock-shard-16 { --size: 16px; --x: -175px; --y: 10px; --rotation: 280deg; }
+.rock-shard-17 { --size: 13px; --x: 55px; --y: 145px; --rotation: 340deg; }
+.rock-shard-18 { --size: 19px; --x: -45px; --y: -150px; --rotation: 260deg; }
+
+/* Dust cloud */
+.rock-dust-cloud {
+  position: absolute;
+  inset: 0;
+}
+
+.rock-dust-particle {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: rgba(174, 151, 194, 0.8);
+  filter: blur(3px);
+  opacity: 0;
+  animation: rockDustSpread 0.8s ease-out 0.25s forwards;
+}
+
+@keyframes rockDustSpread {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  30% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(3);
+  }
+}
+
+.rock-dust-1  { --dx: -80px; --dy: -35px; }
+.rock-dust-2  { --dx: 75px; --dy: -55px; }
+.rock-dust-3  { --dx: 95px; --dy: 30px; }
+.rock-dust-4  { --dx: -95px; --dy: 45px; }
+.rock-dust-5  { --dx: 45px; --dy: 85px; }
+.rock-dust-6  { --dx: -45px; --dy: -90px; }
+.rock-dust-7  { --dx: 120px; --dy: -80px; }
+.rock-dust-8  { --dx: -120px; --dy: 75px; }
+.rock-dust-9  { --dx: 30px; --dy: -120px; }
+.rock-dust-10 { --dx: -35px; --dy: 115px; }
+.rock-dust-11 { --dx: 140px; --dy: 50px; }
+.rock-dust-12 { --dx: -140px; --dy: -55px; }
+
+/* Flying embers */
+.rock-blast-ember {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  left: 0;
+  top: 0;
+  border-radius: 50%;
+  background: #ffb12e;
+  box-shadow: 0 0 9px 3px #ff671c;
+  opacity: 0;
+  animation: rockEmberFly 0.65s ease-out 0.2s forwards;
+}
+
+@keyframes rockEmberFly {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--ex), var(--ey)) scale(0);
+  }
+}
+
+.ember-1 { --ex: -65px; --ey: -65px; }
+.ember-2 { --ex: 75px; --ey: -60px; }
+.ember-3 { --ex: 100px; --ey: 15px; }
+.ember-4 { --ex: -90px; --ey: 30px; }
+.ember-5 { --ex: 45px; --ey: 85px; }
+.ember-6 { --ex: -45px; --ey: 95px; }
+.ember-7 { --ex: 125px; --ey: -45px; }
+.ember-8 { --ex: -125px; --ey: -30px; }
+
+/* Accessibility: respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+  .rock-blast,
+  .rock-blast *,
+  .arena-stage.clash-active.matchup-fire-rock .fighter-symbol {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+/* =========================================
+   ROCK EXPLOSION - SLOW CINEMATIC TIMING
+   Total sequence: approximately 2.5 seconds
+========================================= */
+
+/* 1. Rock anticipates the impact */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.computer-fighter .fighter-symbol,
+
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.player-fighter .fighter-symbol {
+  animation: rockCharacterBurst 1.15s ease-in-out 0.45s forwards !important;
+}
+
+/* 2. Impact flash - delayed build-up */
+.rock-blast-flash {
+  animation: rockFlash 0.75s ease-out 0.55s forwards !important;
+}
+
+/* 3. Expanding shockwave */
+.rock-blast-ring {
+  animation: rockShockwave 1.3s cubic-bezier(0.15, 0.65, 0.3, 1)
+    0.55s forwards !important;
+}
+
+/* 4. Explosion core */
+.rock-blast-core {
+  animation: rockCoreExplosion 0.8s ease-out 0.55s forwards !important;
+}
+
+/* 5. Large fragments travel outward more gradually */
+.rock-shard {
+  animation: rockShardFly 1.55s cubic-bezier(0.18, 0.55, 0.35, 1)
+    0.75s forwards !important;
+}
+
+/* 6. Dust lingers after the fragments */
+.rock-dust-particle {
+  animation: rockDustSpread 1.6s ease-out 0.85s forwards !important;
+}
+
+/* 7. Embers remain visible slightly longer */
+.rock-blast-ember {
+  animation: rockEmberFly 1.5s ease-out 0.8s forwards !important;
+}
+
+/* More deliberate fragment movement */
+@keyframes rockShardFly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.25);
+  }
+
+  15% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(15deg) scale(1);
+  }
+
+  55% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.85;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--x), var(--y))
+      rotate(var(--rotation))
+      scale(0.55);
+  }
+}
+
+/* Gradual character destruction */
+@keyframes rockCharacterBurst {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  25% {
+    opacity: 1;
+    transform: scale(1.08) rotate(-3deg);
+    filter: brightness(1.5);
+  }
+
+  45% {
+    opacity: 1;
+    transform: scale(1.12) rotate(4deg);
+    filter: brightness(2.5);
+  }
+
+  70% {
+    opacity: 0.65;
+    transform: scale(0.85) rotate(-8deg);
+    filter: brightness(2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(20deg);
+    filter: brightness(1.5);
+  }
+}
+/* =========================================
+   ELEMENTAL CLASH - FINAL RESPONSIVE LAYOUT
+   Compact desktop and one-screen mobile
+========================================= */
+
+/* ---------- DESKTOP ---------- */
+
+@media (min-width: 701px) {
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  .game-shell {
+    min-height: 100svh;
+    padding: 14px clamp(14px, 3vw, 40px);
+  }
+
+  .game-header {
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+  }
+
+  .game-dashboard {
+    min-height: 0;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .dashboard-left,
+  .dashboard-right,
+  .dashboard-centre {
+    min-height: 0;
+    gap: 12px;
+  }
+
+  .dashboard-card {
+    padding: 16px;
+  }
+
+  .scoreboard {
+    padding: 15px;
+  }
+
+  .scoreboard-players {
+    margin-top: 13px;
+  }
+
+  .score-number {
+    font-size: 31px;
+  }
+
+  .score-target {
+    margin-top: 12px;
+    padding-top: 9px;
+  }
+
+  .difficulty-selector {
+    padding: 14px;
+  }
+
+  .difficulty-options {
+    margin-top: 10px;
+  }
+
+  .difficulty-description {
+    margin-top: 8px;
+    min-height: 0;
+  }
+
+  .battle-area {
+    padding: 18px;
+  }
+
+  .element-grid {
+    margin: 16px 0 14px;
+    gap: 8px;
+  }
+
+  .element-option {
+    min-height: 125px;
+    padding: 12px 6px 10px;
+  }
+
+  .element-visual {
+    width: 44px;
+    height: 44px;
+  }
+
+  .battle-hint {
+    margin-top: 8px;
+  }
+
+  .arena-stage {
+    min-height: 0;
+    height: 100%;
+    flex: 1;
+    padding: 20px 15px;
+  }
+
+  .arena-fighters {
+    padding: 20px 0;
+  }
+
+  .fighter-energy {
+    width: clamp(85px, 8vw, 112px);
+    height: clamp(85px, 8vw, 112px);
+  }
+
+  .arena-energy-ring {
+    width: 70px;
+    height: 70px;
+  }
+
+  .result-panel {
+    padding: 14px;
+  }
+
+  .game-over {
+    margin-top: 8px;
+    padding: 14px;
+  }
+
+  .history-item {
+    padding: 7px 0;
+  }
+
+  .game-footer {
+    margin-top: 10px;
+    padding: 8px 5px;
+  }
+}
+
+
+/* ---------- SHORT DESKTOP SCREENS ---------- */
+
+@media (min-width: 701px) and (max-height: 850px) {
+
+  .game-shell {
+    padding-top: 10px;
+    padding-bottom: 8px;
+  }
+
+  .game-header {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  .game-dashboard {
+    min-height: 0;
+  }
+
+  .arena-stage {
+    padding-top: 16px;
+    padding-bottom: 14px;
+  }
+
+  .arena-fighters {
+    padding: 12px 0;
+  }
+
+  .fighter-label {
+    margin-top: 10px;
+  }
+
+  .result-panel {
+    padding: 11px;
+  }
+
+  .result-commentary {
+    margin-top: 5px;
+  }
+
+  .game-footer {
+    margin-top: 5px;
+    padding: 5px;
+  }
+}
+
+
+/* ---------- MOBILE: ONE SCREEN ---------- */
+
+@media (max-width: 700px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  .game-shell {
+    width: 100%;
+    max-width: 520px;
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    margin: 0 auto;
+    padding:
+      max(7px, env(safe-area-inset-top))
+      10px
+      max(7px, env(safe-area-inset-bottom));
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* HEADER */
+
+  .game-header {
+    flex: 0 0 auto;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+  }
+
+  .brand-mark svg {
+    width: 19px;
+    height: 19px;
+  }
+
+  .brand-copy h1 {
+    font-size: 14px;
+  }
+
+  .brand-copy p {
+    margin-top: 3px;
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+
+  .header-actions {
+    gap: 5px;
+  }
+
+  .match-status {
+    display: none;
+  }
+
+  .sound-toggle,
+  .reset-button {
+    width: 32px;
+    height: 32px;
+    min-height: 32px;
+    border-radius: 8px;
+  }
+
+  /* MAIN DASHBOARD */
+
+  .game-dashboard {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    overflow: hidden;
+  }
+
+  .dashboard-left,
+  .dashboard-centre,
+  .dashboard-right {
+    display: contents;
+  }
+
+  .dashboard-right {
+    display: none;
+  }
+
+  /* SCOREBOARD */
+
+  .scoreboard {
+    order: 1;
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    border-radius: 12px;
+  }
+
+  .scoreboard-heading .eyebrow {
+    font-size: 8px;
+  }
+
+  .round-indicator {
+    padding: 4px 7px;
+    font-size: 7px;
+  }
+
+  .scoreboard-players {
+    margin-top: 5px;
+    gap: 4px;
+  }
+
+  .score-player {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 6px;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+  }
+
+  .score-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 25px;
+    height: 25px;
+    border-radius: 7px;
+    font-size: 7px;
+  }
+
+  .score-name {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    font-size: 7px;
+  }
+
+  .score-number {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    font-size: 21px;
+  }
+
+  .score-divider {
+    padding: 0;
+    font-size: 15px;
+  }
+
+  .score-target {
+    margin-top: 5px;
+    padding-top: 4px;
+    font-size: 6px;
+  }
+
+  /* DIFFICULTY */
+
+  .difficulty-selector {
+    order: 2;
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border-radius: 11px;
+  }
+
+  .difficulty-title {
+    font-size: 8px;
+  }
+
+  .difficulty-title svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .difficulty-options {
+    margin-top: 6px;
+    gap: 5px;
+  }
+
+  .difficulty-option {
+    min-height: 27px;
+    padding: 5px;
+    font-size: 8px;
+  }
+
+  .difficulty-description {
+    display: none;
+  }
+
+  /* SELECTION AND ARENA SHARE THE SAME SPACE */
+
+  .mobile-select-view,
+  .mobile-arena-view {
+    order: 3;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mobile-select-view {
+    display: block;
+  }
+
+  .mobile-arena-view {
+    display: none;
+  }
+
+  .game-dashboard.arena-active .mobile-select-view {
+    display: none;
+  }
+
+  .game-dashboard.arena-active .mobile-arena-view {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ELEMENT SELECTION */
+
+  .battle-area {
+    height: 100%;
+    min-height: 0;
+    padding: 12px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 13px;
+  }
+
+  .battle-area-heading .eyebrow {
+    font-size: 7px;
+  }
+
+  .battle-area-heading h2 {
+    margin: 6px 0 3px;
+    font-size: 16px;
+  }
+
+  .battle-area-heading p {
+    font-size: 8px;
+  }
+
+  .element-grid {
+    flex: 0 0 auto;
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .element-option {
+    min-height: 104px;
+    padding: 9px 4px 7px;
+    border-radius: 10px;
+  }
+
+  .element-visual {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .element-visual svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .element-name {
+    margin-top: 7px;
+    font-size: 9px;
+  }
+
+  .element-description {
+    margin-top: 3px;
+    font-size: 7px;
+  }
+
+  .element-selected-label {
+    margin-top: 5px;
+    font-size: 6px;
+  }
+
+  .battle-button {
+    flex: 0 0 auto;
+    min-height: 41px;
+    padding: 9px;
+    font-size: 10px;
+  }
+
+  .battle-hint {
+    margin: 6px 0 0;
+    font-size: 7px;
+  }
+
+  /* BATTLE ARENA */
+
+  .mobile-arena-view .arena-stage {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    padding: 13px 9px;
+    border-radius: 13px;
+  }
+
+  .arena-heading .eyebrow {
+    font-size: 7px;
+  }
+
+  .arena-heading h2 {
+    margin-top: 5px;
+    font-size: 15px;
+  }
+
+  .arena-fighters {
+    flex: 1;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+    gap: 2px;
+    padding: 12px 0;
+  }
+
+  .fighter-energy {
+    width: clamp(62px, 19vw, 78px);
+    height: clamp(62px, 19vw, 78px);
+  }
+
+  .fighter-symbol {
+    font-size: 29px;
+  }
+
+  .fighter-symbol svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .fighter-art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .fighter-label {
+    margin-top: 8px;
+    font-size: 7px;
+  }
+
+  .fighter-element {
+    margin-top: 4px;
+    font-size: 8px;
+  }
+
+  .arena-centre {
+    gap: 8px;
+  }
+
+  .arena-energy-ring {
+    width: 47px;
+    height: 47px;
+  }
+
+  .arena-energy-core {
+    font-size: 16px;
+  }
+
+  .arena-clash-label {
+    font-size: 6px;
+    letter-spacing: 1px;
+  }
+
+  .countdown-message {
+    margin: 0 0 5px;
+    font-size: 13px;
+  }
+
+  /* RESULTS */
+
+  .result-panel {
+    flex: 0 0 auto;
+    margin-top: 0;
+    padding: 10px 8px;
+    border-radius: 10px;
+  }
+
+  .result-heading {
+    font-size: 17px;
+  }
+
+  .result-commentary {
+    margin-top: 5px;
+    font-size: 9px;
+  }
+
+  .mobile-next-button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 9px;
+    font-size: 8px;
+  }
+
+  .game-over {
+    flex: 0 0 auto;
+    margin-top: 5px;
+    padding: 10px;
+  }
+
+  .game-over > svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .game-over h2 {
+    margin: 5px 0;
+    font-size: 17px;
+  }
+
+  .game-over p {
+    margin: 4px 0;
+    font-size: 8px;
+  }
+
+  .game-over button {
+    margin-top: 5px;
+    padding: 8px 12px;
+    font-size: 8px;
+  }
+
+  /* HIDE SECONDARY CONTENT DURING GAMEPLAY */
+
+  .desktop-history,
+  .mobile-history,
+  .game-footer {
+    display: none !important;
+  }
+}
+
+
+/* ---------- EXTRA SMALL PHONES ---------- */
+
+@media (max-width: 380px) {
+
+  .game-shell {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .brand-copy h1 {
+    font-size: 13px;
+  }
+
+  .element-option {
+    min-height: 96px;
+  }
+
+  .arena-fighters {
+    grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr);
+  }
+
+  .fighter-energy {
+    width: 60px;
+    height: 60px;
+  }
+
+  .arena-energy-ring {
+    width: 43px;
+    height: 43px;
+  }
+}
+/* =========================================
+   FIRE VS ROCK - CLEANER IMPACT
+========================================= */
+
+/* Remove the large square explosion */
+.rock-blast {
+  display: none !important;
+}
+
+/* Keep the defeated Rock from disappearing */
+.arena-stage.clash-active.matchup-fire-rock.winner-player
+.computer-fighter .fighter-symbol,
+
+.arena-stage.clash-active.matchup-fire-rock.winner-opponent
+.player-fighter .fighter-symbol {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Circular impact flash */
+.arena-stage.clash-active.matchup-fire-rock::after {
+  content: '';
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 190, 40, 0.45),
+    rgba(255, 95, 20, 0.18) 40%,
+    transparent 72%
+  );
+  animation: fireRockImpact 0.7s ease-out forwards;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes fireRockImpact {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+  }
+
+  35% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+/* =========================================
+   MOBILE RULES BAR
+========================================= */
+
+@media (max-width: 700px) {
+
+  .game-footer {
+    display: flex !important;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 5px auto 0;
+    padding: 7px 2px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 3px;
+    border-top: 1px solid #263449;
+    font-size: 6px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+
+  .game-footer span {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .arena-centre {
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .arena-clash-label {
+    display: block;
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    text-align: center;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+/* MOBILE SCOREBOARD - BALANCED ALIGNMENT */
+
+@media (max-width: 700px) {
+
+  .scoreboard-players {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .score-player {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .score-avatar {
+    width: 25px;
+    height: 25px;
+    margin-bottom: 3px;
+  }
+
+  .score-name {
+    margin-top: 2px;
+    text-align: center;
+  }
+
+  .score-number {
+    margin-top: 3px;
+    font-size: 23px;
+    text-align: center;
+  }
+
+  .score-divider {
+    padding: 0;
+    align-self: center;
+    text-align: center;
+    font-size: 17px;
+  }
+}
+/* MOBILE ARENA CENTRE ALIGNMENT */
+
+@media (max-width: 700px) {
+
+  .arena-fighters {
+    grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .arena-centre {
+    width: 58px;
+    min-width: 58px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 7px;
+  }
+
+  .arena-energy-ring {
+    margin: 0 auto;
+    flex-shrink: 0;
+  }
+
+  .arena-clash-label {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center !important;
+    white-space: nowrap;
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+}
+/* =========================================
+   DESKTOP FINAL VISUAL POLISH
+========================================= */
+
+@media (min-width: 701px) {
+
+  /* Balanced dashboard */
+  .game-dashboard {
+    grid-template-columns:
+      minmax(220px, 0.85fr)
+      minmax(420px, 1.55fr)
+      minmax(270px, 0.95fr);
+    gap: 16px;
+  }
+
+  /* Battle arena */
+  .arena-stage {
+    min-height: 420px;
+    padding: 25px 18px;
+  }
+
+  .arena-fighters {
+    grid-template-columns:
+      minmax(0, 1fr)
+      90px
+      minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .fighter-energy {
+    width: 124px;
+    height: 124px;
+  }
+
+  .fighter-art {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .arena-energy-ring {
+    width: 76px;
+    height: 76px;
+  }
+
+  /* Element selection */
+  .element-option {
+    min-height: 140px;
+  }
+
+  .element-visual {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Recent battles contained in panel */
+  .desktop-history {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .desktop-history .history-card {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .desktop-history .history-list {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* More prominent selected element */
+  .element-option.selected {
+    box-shadow:
+      0 0 0 1px var(--element-color),
+      0 0 22px color-mix(
+        in srgb,
+        var(--element-color) 22%,
+        transparent
+      );
+  }
+}
+/* CONTAIN RECENT BATTLES - DESKTOP */
+
+@media (min-width: 701px) {
+
+  .game-dashboard {
+    align-items: start;
+  }
+
+  .dashboard-left {
+    min-height: 0;
+    height: 100%;
+  }
+
+  .desktop-history {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 230px;
+    overflow: hidden;
+  }
+
+  .desktop-history .history-card {
+    height: 100%;
+    max-height: 230px;
+    overflow: hidden;
+  }
+
+  .desktop-history .history-list {
+    max-height: 155px;
+    overflow-y: auto;
+  }
+}
+/* =========================================
+   DESKTOP - FIXED VIEWPORT LAYOUT
+   Prevent page stretching and scrolling
+========================================= */
+
+@media (min-width: 1101px) {
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+  }
+
+  body {
+    overflow: hidden;
+  }
+
+  /* Main screen */
+  .game-shell {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    padding: 10px clamp(18px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header must not grow */
+  .game-header {
+    flex: 0 0 auto;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+  }
+
+  /* Dashboard occupies remaining screen space */
+  .game-dashboard {
+    flex: 1 1 0;
+    min-height: 0;
+    height: 0;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  /* All columns remain inside dashboard */
+  .dashboard-left,
+  .dashboard-centre,
+  .dashboard-right {
+    min-height: 0;
+    height: 100%;
+    gap: 10px;
+  }
+
+  /* Left column */
+  .dashboard-left {
+    overflow: hidden;
+  }
+
+  .scoreboard {
+    flex: 0 0 auto;
+    padding: 14px;
+  }
+
+  .difficulty-selector {
+    flex: 0 0 auto;
+    padding: 13px;
+  }
+
+  /* Recent battles takes only remaining space */
+  .desktop-history {
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+  }
+
+  .desktop-history .history-card {
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    padding: 13px;
+  }
+
+  .desktop-history .history-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+  }
+
+  /* Centre arena */
+  .dashboard-centre {
+    overflow: hidden;
+  }
+
+  .mobile-arena-view {
+    height: 100%;
+    min-height: 0;
+  }
+
+  .arena-stage {
+    height: 100%;
+    min-height: 0;
+    padding: 18px 14px;
+  }
+
+  .arena-fighters {
+    padding: 12px 0;
+  }
+
+  /* Right column */
+  .dashboard-right {
+    overflow: hidden;
+  }
+
+  .battle-area {
+    padding: 17px;
+  }
+
+  .element-grid {
+    margin: 15px 0 12px;
+  }
+
+  /* Footer stays at bottom */
+  .game-footer {
+    flex: 0 0 auto;
+    margin-top: 7px;
+    padding: 8px 5px;
+  }
+}
+
+
+/* =========================================
+   SHORT DESKTOP VIEWPORTS
+========================================= */
+
+@media (min-width: 1101px) and (max-height: 700px) {
+
+  .game-shell {
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  .game-header {
+    margin-bottom: 7px;
+    padding-bottom: 7px;
+  }
+
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .arena-stage {
+    padding: 12px 10px;
+  }
+
+  .arena-heading h2 {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+
+  .arena-fighters {
+    padding: 6px 0;
+  }
+
+  .fighter-energy {
+    width: 90px;
+    height: 90px;
+  }
+
+  .arena-energy-ring {
+    width: 62px;
+    height: 62px;
+  }
+
+  .result-panel {
+    padding: 9px;
+  }
+
+  .game-footer {
+    margin-top: 3px;
+    padding: 5px;
+  }
+}
+/* DESKTOP - COMPACT SCOREBOARD AND MORE HISTORY */
+
+@media (min-width: 1101px) {
+
+  .dashboard-left {
+    gap: 10px;
+  }
+
+  .scoreboard {
+    padding: 11px 14px;
+  }
+
+  .scoreboard-players {
+    margin-top: 8px;
+  }
+
+  .score-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .score-number {
+    font-size: 29px;
+  }
+
+  .score-target {
+    margin-top: 8px;
+    padding-top: 7px;
+  }
+
+  .difficulty-selector {
+    padding: 10px 13px;
+  }
+
+  .difficulty-options {
+    margin-top: 7px;
+  }
+
+  .difficulty-description {
+    margin-top: 6px;
+  }
+
+  .desktop-history {
+    flex: 1 1 0;
+    min-height: 130px;
+  }
+
+  .desktop-history .history-card {
+    padding: 11px 13px;
+  }
+
+  .desktop-history .history-list {
+    max-height: 130px;
+  }
+
+  .history-item {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+}
+/* =========================================
+   DESKTOP - SCOREBOARD AND HISTORY BALANCE
+========================================= */
+
+@media (min-width: 1101px) {
+
+  .dashboard-left {
+    gap: 9px;
+  }
+
+  .scoreboard {
+    padding: 9px 13px;
+  }
+
+  .scoreboard-players {
+    margin-top: 6px;
+  }
+
+  .score-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .score-number {
+    font-size: 27px;
+  }
+
+  .score-target {
+    margin-top: 6px;
+    padding-top: 6px;
+  }
+
+  .difficulty-selector {
+    padding: 9px 12px;
+  }
+
+  .difficulty-options {
+    margin-top: 6px;
+  }
+
+  .difficulty-description {
+    margin-top: 5px;
+  }
+
+  .desktop-history .history-card {
+    padding: 11px 12px;
+  }
+
+  .desktop-history .history-item {
+    padding: 8px 0;
+  }
+
+  .desktop-history .history-list {
+    overflow-y: auto;
+  }
+}
+/* =========================================
+   MOBILE - COLLAPSIBLE RECENT BATTLES
+========================================= */
+
+@media (max-width: 700px) {
+
+  .mobile-history {
+    display: block !important;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 5px 0 0;
+    padding: 0;
+    order: 4;
+  }
+
+  .mobile-history-toggle {
+    width: 100%;
+    min-height: 32px;
+    padding: 6px 11px;
+    border: 1px solid #35465e;
+    border-radius: 8px;
+    background: #17263a;
+    color: #e5edf7;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+
+  .mobile-history-toggle span:last-child {
+    color: #f5b942;
+    font-size: 14px;
+  }
+
+  .mobile-history .history-card {
+    margin-top: 5px;
+    padding: 9px;
+    max-height: 115px;
+    overflow: hidden;
+  }
+
+  .mobile-history .history-heading {
+    margin-bottom: 4px;
+  }
+
+  .mobile-history .history-list {
+    max-height: 75px;
+    overflow-y: auto;
+  }
+
+  .mobile-history .history-item {
+    padding: 5px 0;
+    font-size: 8px;
+  }
+
+  /* Restore the rules bar */
+  .game-footer {
+    display: flex !important;
+    flex: 0 0 auto;
+    margin-top: 4px;
+    padding: 6px 2px;
+    gap: 3px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    font-size: 6px;
+  }
+
+  .game-footer span {
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+/* =====================================
+   GAME MODE SELECTION
+===================================== */
+
+.mode-selection {
+  max-width: 900px;
+  margin: 75px auto 40px;
+  padding: 20px;
+}
+
+.mode-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.mode-heading h2 {
+  font-size: clamp(25px, 5vw, 36px);
+  font-weight: 1000;
+  margin: 12px 0;
+}
+
+.mode-heading p {
+  color: #929bad;
+  font-size: 14px;
+}
+
+.mode-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mode-card {
+  text-align: left;
+  padding: 30px;
+  min-height: 270px;
+  border-radius: 18px;
+  background: #121c2d;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #f4f6fc;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.mode-card:hover {
+  transform: translateY(-5px);
+  border-color: #f5b942;
+}
+
+.mode-icon {
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  margin-bottom: 22px;
+  background: rgba(245,185,66,0.12);
+  color: #f5b942;
+}
+
+.mode-tag {
+  color: #f5b942;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.mode-card h3 {
+  font-size: 20px;
+  font-weight: 1000;
+  margin: 12px 0;
+}
+
+.mode-card p {
+  color: #929bad;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 44px;
+}
+
+.mode-action {
+  display: block;
+  margin-top: 22px;
+  color: #f5b942;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.solo-mode .mode-icon {
+  background: rgba(54,169,255,0.12);
+  color: #36a9ff;
+}
+
+.mode-rules {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 38px;
+  color: #aeb7c8;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.mode-rules span {
+  color: #f5b942;
+}
+
+@media (max-width: 650px) {
+  .mode-selection {
+    margin: 18px auto 10px;
+    padding: 6px;
+  }
+
+  .mode-heading {
+    margin-bottom: 18px;
+  }
+
+  .mode-heading h2 {
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 8px 0;
+  }
+
+  .mode-heading p {
+    font-size: 11px;
+    line-height: 1.4;
+    margin: 6px 0;
+  }
+
+  .mode-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mode-card {
+    min-width: 0;
+    min-height: 0;
+    padding: 13px 11px;
+    border-radius: 13px;
+  }
+
+  .mode-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 12px;
+    border-radius: 11px;
+  }
+
+  .mode-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .mode-tag {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .mode-card h3 {
+    font-size: 13px;
+    line-height: 1.25;
+    margin: 7px 0;
+  }
+
+  .mode-card p {
+    min-height: 0;
+    font-size: 10px;
+    line-height: 1.4;
+    margin: 5px 0;
+  }
+
+  .mode-action {
+    margin-top: 10px;
+    font-size: 8px;
+    letter-spacing: 0.4px;
+  }
+
+  .mode-rules {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 18px;
+    font-size: 8px;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .mode-rules span {
+    display: none;
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 380px) {
+  .mode-cards {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .mode-card {
+    padding: 12px 14px;
+  }
+
+  .mode-icon {
+    margin-bottom: 8px;
+  }
+
+  .mode-card h3 {
+    font-size: 14px;
+  }
+
+  .mode-card p {
+    font-size: 10px;
+  }
+
+  .mode-rules {
+    font-size: 7px;
+    gap: 3px;
+  }
+}
+/* =========================================
+   FINAL PAGE SCROLLING OVERRIDE
+========================================= */
+
+html {
+  height: auto !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+body {
+  height: auto !important;
+  min-height: 100vh;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+#root {
+  height: auto !important;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+/* HOME SCREEN */
+
+.game-shell.mode-home-shell {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+  display: block !important;
+}
+
+.mode-selection {
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding-bottom: 50px;
+}
+
+/* MULTIPLAYER SCREEN */
+
+.multiplayer-shell {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+  padding-bottom: 70px !important;
+}
+
+.lobby-content {
+  height: auto !important;
+  overflow: visible !important;
+  margin-bottom: 70px !important;
+}
+
+/* ENSURE CARDS ARE NOT CLIPPED */
+
+.mode-cards,
+.mode-card,
+.lobby-card,
+.invitation-card {
+  overflow: visible;
+}
+/* SOLO MODE BACK BUTTON */
+
+.game-header > .lobby-back {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .game-header > .lobby-back {
+    padding: 8px;
+    font-size: 10px;
+  }
+}
+/* =========================================
+   HOME AND MULTIPLAYER HEADING VISIBILITY
+========================================= */
+
+.mode-heading h2,
+.lobby-heading h1,
+.invitation-card h1 {
+  color: #f8fafc !important;
+}
+
+.mode-heading .eyebrow,
+.lobby-eyebrow {
+  color: #f5b942;
+}
+
+.lobby-heading p,
+.invitation-card > p {
+  color: #aebbd0;
+}
+/* GAME MODE FOOTER */
+
+.mode-home-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mode-footer {
+  width: 100%;
+  margin-top: auto;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #aebbd0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 650px) {
+  .mode-footer {
+    margin-top: auto;
+    padding: 14px 5px;
+    gap: 8px;
+    justify-content: space-around;
+    font-size: 8px;
+  }
+
+  .mode-footer span {
+    white-space: nowrap;
+  }
+}
+/* ==========================================
+   ELEMENTAL CLASH
+   RESPONSIVE MULTIPLAYER LOBBY
+   Natural height - no content clipping
+========================================== */
+
+@media (max-width: 600px) {
+
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    position: static !important;
+  }
+
+  body {
+    overscroll-behavior-y: auto !important;
+    touch-action: pan-y !important;
+  }
+
+  #root {
+    min-height: 100dvh !important;
+  }
+
+  .multiplayer-shell {
+    position: relative !important;
+
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+    max-height: none !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+
+    padding:
+      10px
+      12px
+      calc(28px + env(safe-area-inset-bottom, 0px))
+      !important;
+
+    margin: 0 !important;
+  }
+
+  .multiplayer-header {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+  }
+
+  .lobby-content {
+    width: 100% !important;
+    max-width: 420px !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    flex: 0 0 auto !important;
+
+    margin: 20px auto 24px !important;
+    padding: 0 !important;
+
+    box-sizing: border-box !important;
+
+    overflow: visible !important;
+  }
+
+  .lobby-card,
+  .invitation-card,
+  .wager-section,
+  .wager-suggestion {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .lobby-card {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .create-room-button,
+  .join-room-button {
+    flex-shrink: 0 !important;
+  }
+}
+
+/* =========================================================
+   CONSOLIDATED MOBILE GAME-MODE SCREEN
+   One viewport, stacked compact cards, real rules footer.
+   Multiplayer lobby retains its natural-height scrolling.
+========================================================= */
+@media (max-width: 700px) {
+  .game-shell.mode-home-shell {
+    box-sizing: border-box;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    margin: 0;
+    padding: max(7px, env(safe-area-inset-top, 0px)) 12px 0;
+    overflow: hidden;
+  }
+
+  .game-shell.mode-home-shell .game-header {
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0 auto 5px;
+    padding-bottom: 6px;
+    gap: 7px;
+  }
+
+  .game-shell.mode-home-shell .lobby-back {
+    flex: 0 0 auto;
+    padding: 7px 8px;
+    font-size: 9px;
+  }
+
+  .game-shell.mode-home-shell .brand { gap: 8px; }
+  .game-shell.mode-home-shell .brand-mark {
+    width: 33px;
+    height: 33px;
+    border-radius: 9px;
+  }
+  .game-shell.mode-home-shell .brand-mark svg { width: 19px; height: 19px; }
+  .game-shell.mode-home-shell .brand-copy h1 { font-size: 14px; }
+  .game-shell.mode-home-shell .brand-copy p {
+    margin-top: 2px;
+    font-size: 6px;
+    letter-spacing: .8px;
+  }
+
+  .game-shell.mode-home-shell .mode-selection {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    max-width: 470px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 3px 0 5px;
+    overflow: hidden;
+  }
+
+  .game-shell.mode-home-shell .mode-heading {
+    flex: 0 0 auto;
+    margin: 0 0 12px;
+    text-align: center;
+  }
+  .game-shell.mode-home-shell .mode-heading .eyebrow {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+  .game-shell.mode-home-shell .mode-heading h2 {
+    margin: 5px 0;
+    font-size: clamp(19px, 5.5vw, 25px);
+    line-height: 1.12;
+  }
+  .game-shell.mode-home-shell .mode-heading p {
+    max-width: 330px;
+    margin: 4px auto 0;
+    font-size: 9px;
+    line-height: 1.35;
+  }
+
+  /* Stacked cards; each card uses a compact horizontal content layout. */
+  .game-shell.mode-home-shell .mode-cards {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-height: 0;
+  }
+  .game-shell.mode-home-shell .mode-card {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      "icon tag"
+      "icon title"
+      "icon description"
+      "icon action";
+    align-items: center;
+    column-gap: 11px;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: auto;
+    padding: 11px 12px;
+    border-radius: 12px;
+    text-align: left;
+  }
+  .game-shell.mode-home-shell .mode-icon {
+    grid-area: icon;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: 0;
+    border-radius: 10px;
+    align-self: center;
+  }
+  .game-shell.mode-home-shell .mode-icon svg { width: 21px; height: 21px; }
+  .game-shell.mode-home-shell .mode-tag {
+    grid-area: tag;
+    margin: 0 0 2px;
+    font-size: 7px;
+    letter-spacing: .8px;
+  }
+  .game-shell.mode-home-shell .mode-card h3 {
+    grid-area: title;
+    margin: 2px 0;
+    font-size: clamp(12px, 3.5vw, 15px);
+    line-height: 1.15;
+  }
+  .game-shell.mode-home-shell .mode-card p {
+    grid-area: description;
+    min-height: 0;
+    margin: 1px 0;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+  .game-shell.mode-home-shell .mode-action {
+    grid-area: action;
+    margin-top: 4px;
+    font-size: 7px;
+    line-height: 1.2;
+    letter-spacing: .35px;
+  }
+
+  /* The JSX includes .mode-footer, so pin that real footer. */
+  .game-shell.mode-home-shell .mode-footer {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 auto;
+    width: calc(100% + 24px);
+    margin: 0 -12px;
+    padding: 10px 5px calc(10px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-around;
+    gap: 3px;
+    border-top: 1px solid rgba(255,255,255,.10);
+    background: #080e1b;
+    font-size: clamp(6px, 1.8vw, 8px);
+    line-height: 1.25;
+  }
+  .game-shell.mode-home-shell .mode-footer span {
+    flex: 1 1 0;
+    min-width: 0;
+    white-space: nowrap;
+    text-align: center;
+  }
+}
+
+/* Compact phones and short landscape-height viewports. */
+@media (max-width: 380px) {
+  .game-shell.mode-home-shell { padding-left: 8px; padding-right: 8px; }
+  .game-shell.mode-home-shell .game-header { margin-bottom: 3px; padding-bottom: 4px; }
+  .game-shell.mode-home-shell .mode-heading { margin-bottom: 8px; }
+  .game-shell.mode-home-shell .mode-card { padding: 9px 10px; column-gap: 9px; }
+  .game-shell.mode-home-shell .mode-icon { width: 33px; height: 33px; }
+  .game-shell.mode-home-shell .mode-card p { font-size: 8px; }
+  .game-shell.mode-home-shell .mode-action { margin-top: 3px; font-size: 6.5px; }
+}
+
+@media (max-height: 600px) and (max-width: 700px) {
+  .game-shell.mode-home-shell { padding-top: 4px; }
+  .game-shell.mode-home-shell .game-header { margin-bottom: 2px; padding-bottom: 3px; }
+  .game-shell.mode-home-shell .brand-mark { width: 28px; height: 28px; }
+  .game-shell.mode-home-shell .mode-heading { margin-bottom: 6px; }
+  .game-shell.mode-home-shell .mode-heading h2 { margin: 3px 0; font-size: 18px; }
+  .game-shell.mode-home-shell .mode-heading p { font-size: 8px; }
+  .game-shell.mode-home-shell .mode-cards { gap: 6px; }
+  .game-shell.mode-home-shell .mode-card { padding: 7px 9px; }
+  .game-shell.mode-home-shell .mode-icon { width: 29px; height: 29px; }
+  .game-shell.mode-home-shell .mode-card p { font-size: 7px; }
+  .game-shell.mode-home-shell .mode-footer { padding-top: 7px; padding-bottom: 7px; }
+}
