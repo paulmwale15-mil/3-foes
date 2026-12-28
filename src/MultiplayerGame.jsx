@@ -112,17 +112,48 @@ function MultiplayerGameContent({
 const [soundEnabled, setSoundEnabled] = useState(true);
 
 const soundEnabledRef = useRef(true);
+  const audioContextRef = useRef(null);
+  const audioCacheRef = useRef({});
+  const activeAudioRef = useRef(new Set());
+  const audioTimersRef = useRef(new Set());
+  const resultTimeoutRef = useRef(null);
+  const checkingBattleRef = useRef(false);
+  const processedRoundRef = useRef(0);
+  const pollingRef = useRef(null);
+  const countdownRef = useRef(null);
+  const previousRoomStatusRef = useRef(gameRoom.status);
+
+  const stopAllAudio = () => {
+    activeAudioRef.current.forEach((audio) => {
+      audio.pause();
+      audio.currentTime = 0;
+    });
+    activeAudioRef.current.clear();
+  };
+
+  const clearAudioTimers = () => {
+    audioTimersRef.current.forEach((timer) => clearTimeout(timer));
+    audioTimersRef.current.clear();
+  };
+
+  const scheduleAudio = (callback, delay) => {
+    const timer = setTimeout(() => {
+      audioTimersRef.current.delete(timer);
+      if (soundEnabledRef.current) callback();
+    }, delay);
+    audioTimersRef.current.add(timer);
+    return timer;
+  };
 
   const toggleSound = () => {
     const nextEnabled = !soundEnabledRef.current;
     soundEnabledRef.current = nextEnabled;
     setSoundEnabled(nextEnabled);
+    if (!nextEnabled) {
+      stopAllAudio();
+      clearAudioTimers();
+    }
   };
-const audioContextRef = useRef(null);
-  const processedRoundRef = useRef(0);
-  const pollingRef = useRef(null);
-  const countdownRef = useRef(null);
-  const previousRoomStatusRef = useRef(gameRoom.status);
 
   const isHost = playerRole === 'host';
 
@@ -206,12 +237,53 @@ const audioContextRef = useRef(null);
 
   const playSoundFile = (filename, volume = 0.8) => {
     if (!soundEnabledRef.current) return;
-    const audio = new Audio(`/sounds/${filename}`);
+
+    const audio = audioCacheRef.current[filename];
+    // Never queue a sound that is still loading: a late effect is worse than
+    // skipping one effect and keeping the battle timing correct.
+    if (!audio || audio.readyState < 2) return;
+
+    audio.pause();
+    audio.currentTime = 0;
     audio.volume = volume;
+    activeAudioRef.current.add(audio);
+
+    const removeFromActive = () => activeAudioRef.current.delete(audio);
+    audio.onended = removeFromActive;
+    audio.onerror = removeFromActive;
+
     audio.play().catch((error) => {
+      removeFromActive();
       console.warn(`Could not play ${filename}:`, error);
     });
   };
+
+  // Preload every multiplayer effect as soon as the game screen mounts.
+  useEffect(() => {
+    const soundFiles = [
+      'fire-explosion.wav',
+      'water-splash.wav',
+      'rock-impact.wav',
+      'rock-fall.wav',
+      'cinematic-impact.mp3',
+      'water-bubbles.wav'
+    ];
+
+    soundFiles.forEach((filename) => {
+      const audio = new Audio(`/sounds/${filename}`);
+      audio.preload = 'auto';
+      audio.load();
+      audioCacheRef.current[filename] = audio;
+    });
+
+    return () => {
+      stopAllAudio();
+      clearAudioTimers();
+      if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
+        audioContextRef.current.close().catch(() => {});
+      }
+    };
+  }, []);
 
   const playClashSound = (player, opponent) => {
     if (!soundEnabledRef.current) return;
@@ -240,7 +312,7 @@ const audioContextRef = useRef(null);
   // A short three-note fanfare, played only when the match winner appears.
   const playVictorySound = () => {
     [659, 784, 1046].forEach((frequency, index) => {
-      setTimeout(() => playTone(frequency, 0.18, 'sine', 0.075), index * 95);
+      scheduleAudio(() => playTone(frequency, 0.18, 'sine', 0.075), index * 95);
     });
   };
 
@@ -280,83 +352,88 @@ const audioContextRef = useRef(null);
   // =========================================
 
   const checkLatestBattle = async () => {
-    const { data, error } = await supabase
-      .from('game_rounds')
-      .select('*')
-      .eq('room_id', room.id)
-      .order('round_number', { ascending: false })
-      .limit(1);
+    // Realtime events and the backup poll can arrive together. Only process
+    // one database check at a time so a round cannot start twice.
+    if (checkingBattleRef.current) return;
+    checkingBattleRef.current = true;
 
-    if (error) {
-      console.error('Battle result check failed:', error);
-      return;
-    }
+    try {
+      const { data, error } = await supabase
+        .from('game_rounds')
+        .select('*')
+        .eq('room_id', room.id)
+        .order('round_number', { ascending: false })
+        .limit(1);
 
-    if (!data || data.length === 0) return;
-
-    const battle = data[0];
-
-    if (battle.round_number <= processedRoundRef.current) {
-      return;
-    }
-
-    processedRoundRef.current = battle.round_number;
-
-    setLatestBattle(battle);
-    setBattleRevealed(false);
-
-    const updatedRoom = await loadRoom();
-
-    setSelectedElement(null);
-    setSubmitted(false);
-
-    setCountdown(3);
-    playCountdownSound();
-
-    let count = 3;
-
-    clearInterval(countdownRef.current);
-
-    countdownRef.current = setInterval(() => {
-      count--;
-
-      if (count > 0) {
-        setCountdown(count);
-        if (count === 1) setBattleRevealed(true);
-        playCountdownSound();
-      } else {
-        clearInterval(countdownRef.current);
-        countdownRef.current = null;
-
-        setBattleRevealed(true);
-        setCountdown('CLASH!');
-        playClashSound(battle.host_choice, battle.guest_choice);
-
-        const hostScoreAfterRound = updatedRoom?.host_score ?? gameRoom.host_score;
-        const guestScoreAfterRound = updatedRoom?.guest_score ?? gameRoom.guest_score;
-        const matchIsDecided = hostScoreAfterRound >= 5 || guestScoreAfterRound >= 5;
-
-        // Keep the result hidden until the final clash animation has fully played.
-        // The celebration sound is triggered only after the winner announcement renders.
-        setTimeout(() => {
-          setCountdown(null);
-          setRoundResult(battle);
-
-          if (updatedRoom) {
-            setDisplayedHostScore(updatedRoom.host_score || 0);
-            setDisplayedGuestScore(updatedRoom.guest_score || 0);
-            setDisplayedRound(updatedRoom.round_number || 1);
-          }
-
-          if (matchIsDecided) {
-            setMatchDecided(true);
-            requestAnimationFrame(() => {
-              requestAnimationFrame(playVictorySound);
-            });
-          }
-        }, 1600);
+      if (error) {
+        console.error('Battle result check failed:', error);
+        return;
       }
-    }, 1000);
+
+      if (!data || data.length === 0) return;
+
+      const battle = data[0];
+      if (battle.round_number <= processedRoundRef.current) return;
+
+      processedRoundRef.current = battle.round_number;
+      clearAudioTimers();
+      stopAllAudio();
+      if (resultTimeoutRef.current) clearTimeout(resultTimeoutRef.current);
+
+      setLatestBattle(battle);
+      setBattleRevealed(false);
+
+      const updatedRoom = await loadRoom();
+      setSelectedElement(null);
+      setSubmitted(false);
+      setCountdown(3);
+      playCountdownSound();
+
+      let count = 3;
+      clearInterval(countdownRef.current);
+
+      countdownRef.current = setInterval(() => {
+        count--;
+
+        if (count > 0) {
+          setCountdown(count);
+          if (count === 1) setBattleRevealed(true);
+          playCountdownSound();
+        } else {
+          clearInterval(countdownRef.current);
+          countdownRef.current = null;
+
+          setBattleRevealed(true);
+          setCountdown('CLASH!');
+          playClashSound(battle.host_choice, battle.guest_choice);
+
+          const hostScoreAfterRound = updatedRoom?.host_score ?? gameRoom.host_score;
+          const guestScoreAfterRound = updatedRoom?.guest_score ?? gameRoom.guest_score;
+          const matchIsDecided = hostScoreAfterRound >= 5 || guestScoreAfterRound >= 5;
+
+          resultTimeoutRef.current = setTimeout(() => {
+            resultTimeoutRef.current = null;
+            setCountdown(null);
+            setRoundResult(battle);
+
+            if (updatedRoom) {
+              setDisplayedHostScore(updatedRoom.host_score || 0);
+              setDisplayedGuestScore(updatedRoom.guest_score || 0);
+              setDisplayedRound(updatedRoom.round_number || 1);
+            }
+
+            if (matchIsDecided) {
+              setMatchDecided(true);
+              requestAnimationFrame(() => {
+                requestAnimationFrame(playVictorySound);
+              });
+            }
+          }, 1600);
+        }
+      }, 1000);
+    } finally {
+      checkingBattleRef.current = false;
+    }
   };
 
   // =========================================
@@ -381,7 +458,18 @@ const audioContextRef = useRef(null);
           setGameRoom(payload.new);
         }
       )
-
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'game_rounds',
+          filter: `room_id=eq.${room.id}`
+        },
+        () => {
+          checkLatestBattle();
+        }
+      )
       .subscribe();
 
     pollingRef.current = setInterval(() => {
@@ -391,9 +479,11 @@ const audioContextRef = useRef(null);
 
     return () => {
       supabase.removeChannel(channel);
-
       clearInterval(pollingRef.current);
       clearInterval(countdownRef.current);
+      if (resultTimeoutRef.current) clearTimeout(resultTimeoutRef.current);
+      clearAudioTimers();
+      stopAllAudio();
     };
 
   }, [room.id]);
@@ -580,6 +670,8 @@ const audioContextRef = useRef(null);
   const nextRound = () => {
     if (!roundResult) return;
 
+    clearAudioTimers();
+    stopAllAudio();
     setDismissedRound(roundResult.round_number);
 
     setRoundResult(null);
