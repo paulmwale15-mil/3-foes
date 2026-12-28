@@ -652,3 +652,71 @@
   color: #f5b942;
   font-weight: 800;
 }
+/* =========================================
+   3 FOES — BRIGHTER MOBILE BATTLE BUTTONS
+========================================= */
+
+@media (max-width: 600px) {
+
+  .multiplayer-element-option {
+    background: color-mix(
+      in srgb,
+      var(--element-color) 20%,
+      #101827
+    );
+
+    border: 1.5px solid color-mix(
+      in srgb,
+      var(--element-color) 65%,
+      transparent
+    );
+
+    box-shadow:
+      0 0 12px color-mix(
+        in srgb,
+        var(--element-color) 18%,
+        transparent
+      );
+
+    color: var(--element-color);
+  }
+
+  .multiplayer-element-option > svg:first-child {
+    filter: drop-shadow(
+      0 0 7px var(--element-color)
+    );
+  }
+
+  .multiplayer-element-option strong {
+    color: #ffffff;
+    font-weight: 900;
+  }
+
+  .multiplayer-element-option span {
+    color: #e2e8f0;
+  }
+
+  .multiplayer-element-option.selected {
+    background: color-mix(
+      in srgb,
+      var(--element-color) 35%,
+      #101827
+    );
+
+    border: 2px solid var(--element-color);
+
+    box-shadow:
+      0 0 18px color-mix(
+        in srgb,
+        var(--element-color) 40%,
+        transparent
+      );
+  }
+
+  .multiplayer-lock-button:disabled {
+    opacity: 0.8;
+    background: #f5b942;
+    color: #111827;
+  }
+
+}
