@@ -720,3 +720,69 @@
   }
 
 }
+
+/* =========================================
+   3 FOES — MOBILE ARENA VISIBILITY FIX
+========================================= */
+
+@media (max-width: 600px) {
+
+  /* Make all three element choices more visible */
+  .multiplayer-element-option {
+    background: color-mix(
+      in srgb,
+      var(--element-color) 28%,
+      #101827
+    ) !important;
+    border: 1.5px solid color-mix(
+      in srgb,
+      var(--element-color) 75%,
+      transparent
+    ) !important;
+    box-shadow: 0 0 14px color-mix(
+      in srgb,
+      var(--element-color) 22%,
+      transparent
+    );
+  }
+
+  .multiplayer-element-option > svg:first-child {
+    filter: drop-shadow(0 0 9px var(--element-color));
+  }
+
+  /* Brighten the two fighter circles */
+  .arena-fighter .fighter-energy {
+    border-color: color-mix(
+      in srgb,
+      var(--fighter-color) 75%,
+      transparent
+    ) !important;
+    background: color-mix(
+      in srgb,
+      var(--fighter-color) 12%,
+      #080d19
+    ) !important;
+    box-shadow: 0 0 18px color-mix(
+      in srgb,
+      var(--fighter-color) 20%,
+      transparent
+    );
+  }
+
+  /* Make the fighter symbols stand out */
+  .arena-fighter .fighter-symbol {
+    color: var(--fighter-color);
+    filter: drop-shadow(0 0 9px var(--fighter-color));
+  }
+
+  /* Improve the central VS indicator */
+  .arena-energy-ring {
+    border-color: rgba(245, 185, 66, 0.8) !important;
+    box-shadow: 0 0 16px rgba(245, 185, 66, 0.2);
+  }
+
+  .arena-energy-core {
+    color: #f5b942;
+    text-shadow: 0 0 12px rgba(245, 185, 66, 0.4);
+  }
+}
